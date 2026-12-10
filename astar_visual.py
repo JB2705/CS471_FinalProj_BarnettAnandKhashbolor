@@ -10,7 +10,9 @@ The program includes:
     1. A* implementation using a priority queue.
     2. Three weighted-graph test cases.
     3. A test for an unreachable goal.
-    4. Expected-result checks.
+    4. A test that forces A* to reopen a node (inconsistent heuristic).
+    5. Grid mazes comparing A* (Manhattan heuristic) with Dijkstra.
+    6. Expected-result checks.
 
 Graph representation:
     graph = {
@@ -32,6 +34,7 @@ import matplotlib.pyplot as plt
 import networkx as nx
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.widgets import Button
+from matplotlib.colors import ListedColormap
 
 
 def _snapshot(current, updated, open_set, g_score, came_from, explored,
@@ -238,8 +241,13 @@ def draw_result(ax, title, graph, heuristic, start, goal, path, cost, explored):
     # Small number above each explored node: the order A* expanded it in.
     # Offset is in screen points, so it sits just above the circle
     # no matter how the panel is scaled.
+    # A reopened node is expanded more than once, so gather all of its
+    # step numbers into one label (e.g. "#2,#4") instead of overlapping.
+    steps_by_node = {}
     for step, node in enumerate(explored, start=1):
-        ax.annotate(f"#{step}", xy=pos[node], xytext=(0, 22),
+        steps_by_node.setdefault(node, []).append(f"#{step}")
+    for node, steps in steps_by_node.items():
+        ax.annotate(",".join(steps), xy=pos[node], xytext=(0, 22),
                     textcoords="offset points", ha="center", fontsize=9,
                     color="#1f4e79", fontweight="bold")
 
@@ -470,6 +478,132 @@ def animate_search(name, graph, heuristic, start, goal,
             "timer": timer, "show": show, "state": state}
 
 
+# ======================================================================
+# GRID MAZE: A* vs. Dijkstra
+# ======================================================================
+
+def grid_to_graph(grid):
+    """
+    Turn a maze drawn as strings into the same adjacency dictionary
+    that astar() already uses.
+
+        "#" = wall, "." = open cell, "S" = start, "G" = goal
+
+    Each open cell becomes a node named (row, col). It connects to its
+    open neighbors up, down, left and right, and each move costs 1.
+    """
+    rows, cols = len(grid), len(grid[0])
+    graph, start, goal = {}, None, None
+
+    for r in range(rows):
+        for c in range(cols):
+            cell = grid[r][c]
+            if cell == "#":
+                continue
+            if cell == "S":
+                start = (r, c)
+            elif cell == "G":
+                goal = (r, c)
+
+            neighbors = {}
+            for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != "#":
+                    neighbors[(nr, nc)] = 1
+            graph[(r, c)] = neighbors
+
+    return graph, start, goal
+
+
+def manhattan_heuristic(graph, goal):
+    """
+    h(cell) = rows apart + columns apart from the goal.
+
+    Admissible: each move covers at most one row or one column, so you
+    can never reach the goal in fewer moves than this. Walls only make
+    the real path longer. It is also consistent: one move (cost 1)
+    changes h by at most 1.
+    """
+    return {node: abs(node[0] - goal[0]) + abs(node[1] - goal[1])
+            for node in graph}
+
+
+def draw_grid_search(ax, grid, path, explored, title):
+    """
+    Draw a maze search result.
+
+        dark gray - wall          blue   - expanded cell
+        white     - never touched orange - final path
+        green     - start (S) and goal (G)
+    """
+    rows, cols = len(grid), len(grid[0])
+
+    # Color code per cell: 0 open, 1 wall, 2 expanded, 3 path, 4 S/G.
+    image = [[1 if grid[r][c] == "#" else 0 for c in range(cols)]
+             for r in range(rows)]
+    for r, c in explored:
+        image[r][c] = 2
+    for r, c in path or []:
+        image[r][c] = 3
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] in "SG":
+                image[r][c] = 4
+                ax.text(c, r, grid[r][c], ha="center", va="center",
+                        fontsize=11, fontweight="bold", color="white")
+
+    cmap = ListedColormap(["white", "#3a3a3a", "#7fb7e8",
+                           "#f4a259", "#3b8c3b"])
+    ax.imshow(image, cmap=cmap, vmin=0, vmax=4)
+
+    # Thin lines between cells, no axis numbers.
+    ax.set_xticks([x - 0.5 for x in range(cols + 1)], minor=True)
+    ax.set_yticks([y - 0.5 for y in range(rows + 1)], minor=True)
+    ax.grid(which="minor", color="#cccccc", linewidth=0.5)
+    ax.tick_params(which="both", length=0,
+                   labelbottom=False, labelleft=False)
+    ax.set_title(title, fontsize=11)
+
+
+def run_grid_test(name, grid, ax_astar=None, ax_dijkstra=None):
+    """
+    Search the same maze twice:
+        A*       with the Manhattan heuristic
+        Dijkstra = A* with h = 0 everywhere
+    Pass if both find the same (optimal) cost and A* expands fewer cells.
+    """
+    graph, start, goal = grid_to_graph(grid)
+    manhattan = manhattan_heuristic(graph, goal)
+    zero = {node: 0 for node in graph}
+
+    a_path, a_cost, a_explored = astar(graph, start, goal, manhattan)
+    d_path, d_cost, d_explored = astar(graph, start, goal, zero)
+
+    a_count, d_count = len(a_explored), len(d_explored)
+    passed = (a_cost == d_cost and a_count < d_count)
+    status = "PASS" if passed else "FAIL"
+    saved = 100 * (d_count - a_count) / d_count
+
+    print(f"--- {name}: {status} ---")
+    print(f"Open cells:          {len(graph)}")
+    print(f"A* cost:             {a_cost}   (cells expanded: {a_count})")
+    print(f"Dijkstra cost:       {d_cost}   (cells expanded: {d_count})")
+    print(f"Same optimal cost:   {a_cost == d_cost}")
+    print(f"A* expanded {saved:.0f}% fewer cells than Dijkstra")
+    print()
+
+    if ax_astar is not None:
+        draw_grid_search(ax_astar, grid, a_path, a_explored,
+                         f"A* (Manhattan heuristic)\n"
+                         f"cost {a_cost}, {a_count} cells expanded")
+    if ax_dijkstra is not None:
+        draw_grid_search(ax_dijkstra, grid, d_path, d_explored,
+                         f"Dijkstra (h = 0)\n"
+                         f"cost {d_cost}, {d_count} cells expanded")
+
+    return passed
+
+
 def run_test(name, graph, heuristic, start, goal,
              expected_path, expected_cost, ax=None):
     """Run one test, compare with the expected answer, and draw it on ax."""
@@ -491,6 +625,11 @@ def run_test(name, graph, heuristic, start, goal,
     print(f"Expected path:  {expected_path}")
     print(f"Expected cost:  {expected_cost}")
     print(f"Explored order: {explored}")
+
+    # A node expanded more than once was "reopened": A* found a cheaper
+    # route to it after it had already been expanded.
+    reopened = sorted({n for n in explored if explored.count(n) > 1})
+    print(f"Reopened nodes: {reopened or 'none'}")
     print()
 
     return passed
@@ -591,8 +730,86 @@ def main():
         "G": 0
     }
 
-    # One figure with a 2x2 grid: one panel per test.
-    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    # ==============================================================
+    # TEST CASE 4: Reopening a node (admissible but inconsistent h)
+    # h(B)=4 is admissible (true cost B->A->G is 5) but inconsistent:
+    # h(B)=4 > cost(B,A) + h(A) = 1 + 0. This tricks A* into expanding
+    # A early through the expensive S->A road (g=4). Later B finds a
+    # cheaper route to A (g=2), so A must be expanded AGAIN.
+    # A version that never reopens nodes would wrongly return cost 8.
+    # ==============================================================
+
+    graph4 = {
+        "S": {"A": 4, "B": 1},
+        "B": {"A": 1},
+        "A": {"G": 4},
+        "G": {}
+    }
+
+    heuristic4 = {
+        "S": 0,
+        "A": 0,
+        "B": 4,
+        "G": 0
+    }
+
+    # ==============================================================
+    # TEST CASE 5A: Grid maze - single wall
+    # S and G are on the same row with a wall between them. Manhattan
+    # distance points A* toward G, so it should expand far fewer cells
+    # than Dijkstra while finding the same optimal cost.
+    #
+    # Note: avoid putting S and G in opposite corners. Then the whole
+    # grid lies inside the S-G rectangle, nearly every cell ties at the
+    # same f, and A* expands almost as much as Dijkstra.
+    # ==============================================================
+
+    maze5a = [
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "........#......",
+        "........#......",
+        "..S.....#....G.",
+        "........#......",
+        "........#......",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+    ]
+
+    # ==============================================================
+    # TEST CASE 5B: Grid maze - U-shaped trap
+    # The U opens toward S and closes toward G. The heuristic pulls A*
+    # straight into the U, where it hits a dead end and has to back out.
+    # A* still wins, but by less: it is only as good as its heuristic.
+    # ==============================================================
+
+    maze5b = [
+        "...............",
+        "...............",
+        "....#######....",
+        "..........#....",
+        "..........#....",
+        "...####...#....",
+        "......#...#....",
+        "..S...#...#..G.",
+        "......#...#....",
+        "...####...#....",
+        "..........#....",
+        "..........#....",
+        "....#######....",
+        "...............",
+        "...............",
+    ]
+
+    # One figure with a 2x3 grid: one panel per test (last one unused).
+    fig, axes = plt.subplots(2, 3, figsize=(20, 10))
+    axes[1][2].axis("off")
 
     # Run all tests.
     results = [
@@ -609,14 +826,35 @@ def main():
         run_test(
             "TEST CASE 3A - Alternative route around blocked connection",
             graph3a, heuristic3a, "A", "G",
-            ["A", "D", "E", "G"], 5, ax=axes[1][0]
+            ["A", "D", "E", "G"], 5, ax=axes[0][2]
         ),
         run_test(
             "TEST CASE 3B - Unreachable goal",
             graph3b, heuristic3b, "A", "G",
-            None, inf, ax=axes[1][1]
+            None, inf, ax=axes[1][0]
+        ),
+        run_test(
+            "TEST CASE 4 - Reopening a node",
+            graph4, heuristic4, "S", "G",
+            ["S", "B", "A", "G"], 6, ax=axes[1][1]
         )
     ]
+
+    # Grid mazes get their own figure: A* on the left, Dijkstra on the
+    # right, one row per maze.
+    grid_fig, grid_axes = plt.subplots(2, 2, figsize=(11, 11))
+    results += [
+        run_grid_test("TEST CASE 5A - Grid maze, single wall", maze5a,
+                      grid_axes[0][0], grid_axes[0][1]),
+        run_grid_test("TEST CASE 5B - Grid maze, U-shaped trap", maze5b,
+                      grid_axes[1][0], grid_axes[1][1]),
+    ]
+    grid_fig.suptitle("Same maze, same optimal cost - A* expands fewer "
+                      "cells\n(blue = expanded, orange = path, "
+                      "dark = wall)", fontsize=12)
+    grid_fig.tight_layout()
+    grid_fig.savefig("astar_grid.png", dpi=120)
+    print("Saved grid comparison to astar_grid.png")
 
     print("=" * 55)
     print(f"TEST SUMMARY: {sum(results)}/{len(results)} tests passed")
@@ -637,7 +875,7 @@ def main():
     )
     print("Saved animation to astar_test2.gif")
 
-    plt.show()   # opens both windows; close them to end the program
+    plt.show()   # opens all windows; close them to end the program
 
 
 if __name__ == "__main__":

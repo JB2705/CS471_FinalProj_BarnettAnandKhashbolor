@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dijkstra vs A* Stepper</title>
+<meta name="claude:search" content="An interactive side-by-side comparison of Dijkstra's algorithm and A* search on the same grid maze. Step forward and back, play, or jump to the end while both boards show expanded cells, the open queue, the current node and the shortest path, with optional g, h and f values in every cell. Draw your own walls, move the start and goal, or load preset mazes. A pathfinding visualizer for teaching search algorithms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, clear enough to present to a class
+   IDEA a survey map: the search floods outward like water over land, the route is a magenta line
+   PICTURE two maze boards side by side, filling the first screen, stepping in sync
+   COLOUR land white, sea blue for expanded, sand for the open queue, ink walls, route magenta
+   TYPE Overpass 800 for titles and big counts, Overpass for text
+   LAYOUT laptop: title strip, two boards with their counts, controls bar beneath; phone: boards stack, controls follow */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4edf1);--muted:light-dark(#4f616b,#9db1bb);
+  --land:light-dark(#ffffff,#132a34);--line:light-dark(#dfe2d3,#24414d);
+  --sea:light-dark(#bfe3ee,#1d5c72);--deep:light-dark(#17698b,#62c6e8);
+  --sand:light-dark(#f4dcb8,#6a4720);--wall:light-dark(#13242e,#c3d1d8);
+  --mag:light-dark(#d6127e,#ff4fa8);--panel:light-dark(#ffffff,#112630)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sea);color:light-dark(#13242e,#eaf6fb)}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;max-width:66ch}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+@media(max-width:760px){.boards{grid-template-columns:minmax(0,1fr)}}
+.side h2{font-weight:800;font-size:24px;margin:0;line-height:1.1}
+.formula{color:var(--muted);margin:2px 0 10px;font-size:15px}
+.board{container-type:inline-size;display:grid;gap:3px;padding:3px;background:var(--line);border-radius:8px;touch-action:none;user-select:none}
+.cell{aspect-ratio:1;background:var(--land);border-radius:4px;display:grid;place-items:center;position:relative;cursor:pointer;transition:background-color .15s}
+.cell.exp{background:var(--sea)}
+.cell.open{background:var(--sand)}
+.cell.cur{background:var(--deep);color:#fff}
+.cell.path{background:var(--mag);color:#fff}
+.cell.wall{background:var(--wall)}
+.cell .n{display:grid;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.cell .f{font-weight:800;font-size:max(9px,2.5cqw)}
+.cell .gh{font-size:max(7px,1.55cqw);opacity:.8;margin-top:1px}
+.cell .mk{font-weight:800;font-size:max(12px,3.6cqw)}
+.cell.sg{box-shadow:inset 0 0 0 3px var(--ink)}
+.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:end;margin-top:12px}
+.count{font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.lab{color:var(--muted);font-size:14px}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--deep);transition:width .2s}
+.status{grid-column:1/-1;font-weight:600;min-height:1.5em}
+.status.ok{color:var(--mag)}
+.insp{grid-column:1/-1;color:var(--muted);font-size:14px;min-height:1.5em;font-variant-numeric:tabular-nums}
+.verdict{margin:22px 0 0;padding:14px 18px;border-left:6px solid var(--mag);background:var(--panel);font-size:17px}
+.verdict b{font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.controls{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row+.row{margin-top:14px}
+.grow{flex:1 1 auto}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--deep)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:14px;color:var(--muted);margin-right:2px}
+input[type=range]{accent-color:var(--mag);min-height:44px}
+#scrub{width:100%}
+.stepno{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.how h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.how p{margin:0;color:var(--muted);font-size:15px}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+@media(prefers-reduced-motion:reduce){.cell,.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Dijkstra vs A*, step by step</h1>
+  <p>Both searches start from S on the same maze. Each step expands one cell on each board. A* adds a guess of the remaining distance, so it heads for G instead of spreading in every direction.</p>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="boards">
+    <div class="side" id="sideD">
+      <h2>Dijkstra</h2><div class="formula">f(n) = g(n)</div>
+      <div class="board" id="boardD"></div>
+      <div class="stats"><div class="count" id="countD">0</div><div class="lab">cells expanded</div>
+        <div class="meter"><i id="meterD"></i></div><div class="status" id="statusD"></div><div class="insp" id="inspD"></div></div>
+    </div>
+    <div class="side" id="sideA">
+      <h2>A* search</h2><div class="formula">f(n) = g(n) + h(n), h = Manhattan distance to G</div>
+      <div class="board" id="boardA"></div>
+      <div class="stats"><div class="count" id="countA">0</div><div class="lab">cells expanded</div>
+        <div class="meter"><i id="meterA"></i></div><div class="status" id="statusA"></div><div class="insp" id="inspA"></div></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--sea)"></i>Expanded</span>
+    <span><i style="background:var(--sand)"></i>Open (in the queue)</span>
+    <span><i style="background:var(--deep)"></i>Current</span>
+    <span><i style="background:var(--mag)"></i>Shortest path</span>
+    <span><i style="background:var(--wall)"></i>Wall</span>
+    <span>Meter: share of open cells expanded</span>
+  </div>
+  <p class="verdict" id="verdict"></p>
+</div></section>
+
+<section class="band controls"><div class="wrap">
+  <div class="row">
+    <button id="reset">↺ Reset</button>
+    <button id="back">◀ Back</button>
+    <button id="next" class="primary">Next step ▶</button>
+    <button id="play">Play</button>
+    <button id="finish">Finish</button>
+    <span class="grow"></span>
+    <span class="stepno" id="stepno"></span>
+  </div>
+  <div class="row"><input type="range" id="scrub" min="0" max="0" value="0" aria-label="Step"></div>
+  <div class="row">
+    <span class="tag">Maze</span>
+    <span class="seg" id="presets">
+      <button data-p="wall">Wall</button><button data-p="trap">U-trap</button><button data-p="corners">Corners</button><button data-p="empty">Empty</button>
+    </span>
+    <span class="grow"></span>
+    <span class="tag">Click to place</span>
+    <span class="seg" id="tools">
+      <button data-t="wall" aria-pressed="true">Walls</button><button data-t="s">Start</button><button data-t="g">Goal</button>
+    </span>
+  </div>
+  <div class="row">
+    <button id="nums" aria-pressed="false">Show g, h, f</button>
+    <span class="tag">Speed</span><input type="range" id="speed" min="1" max="10" value="5" aria-label="Play speed">
+    <span class="grow"></span>
+    <span class="stepno">Keys: ← → step, space play</span>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap how">
+  <div><h3>g, the cost so far</h3><p>Steps taken from S to reach the cell. Every move up, down, left or right costs 1. Both algorithms track it.</p></div>
+  <div><h3>h, the guess</h3><p>Rows apart plus columns apart from G, ignoring walls. It never overestimates, so A* still finds the shortest path. Dijkstra uses h = 0.</p></div>
+  <div><h3>f decides what is next</h3><p>The open cell with the smallest f is expanded next; ties go to the cell that joined the queue first. Turn on “Show g, h, f” to see the numbers: the big one is f, the small ones are g and h.</p></div>
+</div>
+<p class="note wrap">Same algorithm as astar_visual.py: a priority queue ordered by f then insertion order, outdated entries skipped, goal checked when popped. Try “Corners”: when S and G sit in opposite corners most cells tie on f, and A*’s advantage nearly disappears.</p>
+</section>
+</main>
+
+<script>
+{
+const ROWS = 9, COLS = 14;
+const PRESETS = {
+  wall: ["..............","..............","......#.......","......#.......","..S...#....G..","......#.......","......#.......","..............",".............."],
+  trap: ["..............","...######.....","........#.....","........#.....","..S.....#..G..","........#.....","........#.....","...######.....",".............."],
+  corners: ["S.............","..............","....#.........","....#....#....","....#....#....","....#....#....",".........#....","..............",".............G"],
+  empty: ["..............","..............","..............","..............","..S........G..","..............","..............","..............",".............."]
+};
+const DIRS = [[-1,0],[1,0],[0,-1],[0,1]];   // same order as the Python code
+const $ = id => document.getElementById(id);
+const rc = i => [Math.floor(i / COLS), i % COLS];
+
+let walls = new Set(), S = 0, G = 0, tool = "wall", showNums = false;
+let step = 0, maxStep = 0, timer = null, runs = {};
+
+function load(name) {
+  walls = new Set();
+  PRESETS[name].forEach((row, r) => [...row.padEnd(COLS, ".")].forEach((ch, c) => {
+    const i = r * COLS + c;
+    if (ch === "#") walls.add(i); else if (ch === "S") S = i; else if (ch === "G") G = i;
+  }));
+  for (const b of document.querySelectorAll("#presets button")) b.setAttribute("aria-pressed", b.dataset.p === name);
+  recompute();
+}
+
+// Binary heap ordered by (f, insertion counter), like Python's heapq on tuples.
+function heapPush(h, x) { h.push(x); let i = h.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (less(h[i], h[p])) { [h[i], h[p]] = [h[p], h[i]]; i = p; } else break; } }
+function heapPop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < h.length && less(h[l], h[m])) m = l; if (r < h.length && less(h[r], h[m])) m = r; if (m === i) break; [h[i], h[m]] = [h[m], h[i]]; i = m; } } return top; }
+function less(a, b) { return (a[0] - b[0] || a[1] - b[1]) < 0; }
+
+function search(useH) {
+  const [gr, gc] = rc(G);
+  const h = i => { if (!useH) return 0; const [r, c] = rc(i); return Math.abs(r - gr) + Math.abs(c - gc); };
+  const gScore = new Map([[S, 0]]), came = new Map(), expanded = [], trace = [];
+  const heap = []; let counter = 0;
+  heapPush(heap, [h(S), counter++, 0, S]);
+  const snap = (cur, path, done) => {
+    const open = new Map();
+    for (const [f, , g, n] of heap) if (g === gScore.get(n)) open.set(n, f);
+    trace.push({ cur, path, done, exp: expanded.length, open, g: new Map(gScore) });
+  };
+  snap(null, null, false);                       // step 0: only S in the queue
+  while (heap.length) {
+    const [, , g, n] = heapPop(heap);
+    if (g !== gScore.get(n)) continue;           // outdated entry
+    expanded.push(n);
+    if (n === G) {
+      const path = [n]; let p = n;
+      while (came.has(p)) { p = came.get(p); path.push(p); }
+      snap(n, path.reverse(), true);
+      return { trace, expanded, h };
+    }
+    const [r, c] = rc(n);
+    for (const [dr, dc] of DIRS) {
+      const nr = r + dr, nc = c + dc, m = nr * COLS + nc;
+      if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS || walls.has(m)) continue;
+      const t = g + 1;
+      if (t < (gScore.has(m) ? gScore.get(m) : Infinity)) {
+        gScore.set(m, t); came.set(m, n); heapPush(heap, [t + h(m), counter++, t, m]);
+      }
+    }
+    snap(n, null, false);
+  }
+  snap(null, null, true);                        // queue empty: unreachable
+  return { trace, expanded, h };
+}
+
+function recompute() {
+  stop();
+  runs = { D: search(false), A: search(true) };
+  maxStep = Math.max(runs.D.trace.length, runs.A.trace.length) - 1;
+  $("scrub").max = maxStep;
+  show(0);
+}
+
+function buildBoard(el, key) {
+  el.style.gridTemplateColumns = `repeat(${COLS},minmax(0,1fr))`;
+  el.innerHTML = Array.from({ length: ROWS * COLS }, (_, i) => `<div class="cell" data-i="${i}"></div>`).join("");
+  el.cells = [...el.children];
+}
+
+function fmtCell(i) { const [r, c] = rc(i); return `(${r},${c})`; }
+
+function render(key) {
+  const run = runs[key], t = run.trace[Math.min(step, run.trace.length - 1)];
+  const exp = new Set(run.expanded.slice(0, t.exp)), path = new Set(t.path || []);
+  const cells = $("board" + key).cells;
+  cells.forEach((el, i) => {
+    let cls = "cell";
+    if (walls.has(i)) cls += " wall";
+    else if (path.has(i)) cls += " path";
+    else if (i === t.cur) cls += " cur";
+    else if (t.open.has(i)) cls += " open";
+    else if (exp.has(i)) cls += " exp";
+    if (i === S || i === G) cls += " sg";
+    el.className = cls;
+    let html = "";
+    if (i === S || i === G) html = `<span class="mk">${i === S ? "S" : "G"}</span>`;
+    else if (showNums && !walls.has(i) && t.g.has(i)) {
+      const g = t.g.get(i), h = run.h(i);
+      html = `<span class="n"><span class="f">${g + h}</span><span class="gh">${g} · ${h}</span></span>`;
+    }
+    if (el.innerHTML !== html) el.innerHTML = html;
+  });
+  const openCells = ROWS * COLS - walls.size;
+  $("count" + key).textContent = t.exp;
+  $("meter" + key).style.width = (100 * t.exp / openCells) + "%";
+  const st = $("status" + key);
+  if (t.done && t.path) { st.textContent = `Shortest path found: cost ${t.path.length - 1}`; st.className = "status ok"; }
+  else if (t.done) { st.textContent = "No path: G cannot be reached"; st.className = "status"; }
+  else { st.textContent = step === 0 ? "Ready: only S is in the queue" : "Searching…"; st.className = "status"; }
+  const insp = $("insp" + key);
+  if (t.cur !== null && !t.done) {
+    const g = t.g.get(t.cur), h = run.h(t.cur);
+    insp.textContent = `Expanding ${fmtCell(t.cur)}: g = ${g}, h = ${h}, f = ${g + h}. Queue holds ${t.open.size}.`;
+  } else if (step === 0) insp.textContent = `S ${fmtCell(S)} starts with g = 0, h = ${run.h(S)}, f = ${run.h(S)}.`;
+  else insp.textContent = t.done && t.path ? `Took ${t.exp} expansions.` : "";
+  return t;
+}
+
+function show(k) {
+  step = Math.max(0, Math.min(k, maxStep));
+  const d = render("D"), a = render("A");
+  $("scrub").value = step;
+  $("stepno").textContent = `Step ${step} of ${maxStep}`;
+  const v = $("verdict");
+  if (d.done && a.done && d.path && a.path) {
+    const saved = Math.round(100 * (d.exp - a.exp) / d.exp);
+    v.innerHTML = `Both found a shortest path of cost <b>${a.path.length - 1}</b>. A* expanded <b>${a.exp}</b> cells, Dijkstra <b>${d.exp}</b>: ${saved >= 0 ? `<b>${saved}% fewer</b> for A*` : `${-saved}% more for A*`}.`;
+  } else if (d.done && a.done) {
+    v.innerHTML = "G cannot be reached. Both searches emptied their queue.";
+  } else if (a.done && a.path) {
+    v.innerHTML = `A* reached G after <b>${a.exp}</b> expansions. Dijkstra is still searching: ${d.exp} so far.`;
+  } else {
+    v.innerHTML = `So far: A* has expanded <b>${a.exp}</b> cells, Dijkstra <b>${d.exp}</b>. Press Next step or Play.`;
+  }
+}
+
+function stop() { if (timer) { clearInterval(timer); timer = null; } $("play").textContent = "Play"; $("play").setAttribute("aria-pressed", "false"); }
+function play() {
+  if (timer) return stop();
+  if (step >= maxStep) show(0);
+  const ms = 900 - $("speed").value * 80;
+  timer = setInterval(() => { if (step >= maxStep) stop(); else show(step + 1); }, ms);
+  $("play").textContent = "Pause"; $("play").setAttribute("aria-pressed", "true");
+}
+
+// Editing the maze: click or drag on either board.
+let painting = null;
+function applyTool(i) {
+  if (tool === "wall") {
+    if (i === S || i === G) return;
+    if (painting === null) painting = !walls.has(i);
+    painting ? walls.add(i) : walls.delete(i);
+  } else if (!walls.has(i)) {
+    if (tool === "s" && i !== G) S = i;
+    if (tool === "g" && i !== S) G = i;
+  }
+  for (const b of document.querySelectorAll("#presets button")) b.setAttribute("aria-pressed", "false");
+  recompute();
+}
+for (const key of ["D", "A"]) {
+  const el = $("board" + key);
+  buildBoard(el, key);
+  el.addEventListener("pointerdown", e => { const c = e.target.closest(".cell"); if (!c) return; painting = null; applyTool(+c.dataset.i); el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e => {
+    if (painting === null || tool !== "wall" || !e.buttons) return;
+    const c = document.elementFromPoint(e.clientX, e.clientY)?.closest(".cell");
+    if (c && c.parentElement.classList.contains("board")) {   // either board
+      const i = +c.dataset.i;
+      if (i !== S && i !== G && walls.has(i) !== painting) applyTool(i);
+    }
+  });
+  el.addEventListener("pointerup", () => { painting = null; });
+}
+
+$("reset").onclick = () => { stop(); show(0); };
+$("back").onclick = () => { stop(); show(step - 1); };
+$("next").onclick = () => { stop(); show(step + 1); };
+$("finish").onclick = () => { stop(); show(maxStep); };
+$("play").onclick = play;
+$("scrub").oninput = e => { stop(); show(+e.target.value); };
+$("speed").oninput = () => { if (timer) { stop(); play(); } };
+$("nums").onclick = e => { showNums = !showNums; e.currentTarget.setAttribute("aria-pressed", showNums); show(step); };
+for (const b of document.querySelectorAll("#presets button")) b.onclick = () => load(b.dataset.p);
+for (const b of document.querySelectorAll("#tools button")) b.onclick = () => {
+  tool = b.dataset.t;
+  for (const o of document.querySelectorAll("#tools button")) o.setAttribute("aria-pressed", o === b);
+};
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" && e.target.type !== "range") return;
+  if (e.key === "ArrowRight") { e.preventDefault(); stop(); show(step + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); stop(); show(step - 1); }
+  else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); play(); }
+  else if (e.key === "Home") { stop(); show(0); }
+  else if (e.key === "End") { stop(); show(maxStep); }
+});
+
+load("wall");
+show(6);   // open mid-search so the difference is visible right away
+}
+</script>
+</body>
+</html>
