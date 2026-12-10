@@ -79,8 +79,22 @@ def threat_exposure(grid, path, threat_cost=THREAT_COST):
     return sum(1 for cell in path[1:] if grid.cost(cell) == threat_cost)
 
 
+def _trace_step(chosen, parent, candidates):
+    """One decision of a best-first search.
+
+    candidates: [(cell, g, h, priority)] in the order the priority queue ranks
+    them; candidates[0] is the cell that was chosen.
+    """
+    return {
+        "chosen": chosen,
+        "parent": parent,
+        "frontier": [{"cell": c, "g": round(g, 3), "h": round(hv, 3), "score": round(p, 3)}
+                     for c, g, hv, p in candidates],
+    }
+
+
 # ---------------------------------------------------------------------- A*
-def astar(grid, start, goal, heuristic=None, weight=1.0, name=None, record=True):
+def astar(grid, start, goal, heuristic=None, weight=1.0, name=None, record=True, trace=None):
     """A* search.
 
     With weight = 1 and an admissible heuristic, the returned path is optimal
@@ -89,6 +103,10 @@ def astar(grid, start, goal, heuristic=None, weight=1.0, name=None, record=True)
 
     weight > 1 gives Weighted A*: usually faster, cost at most `weight` times
     the optimal cost.
+
+    If `trace` is a list, one entry per expansion is appended describing the
+    decision: the frontier the node was chosen from and each candidate's
+    g, h and priority (used by the step-by-step demo).
     """
     _check_endpoints(grid, start, goal)
     heuristic = heuristic or default_heuristic(grid)
@@ -109,11 +127,17 @@ def astar(grid, start, goal, heuristic=None, weight=1.0, name=None, record=True)
     order = []
 
     while open_set:
-        _, _, _, g, current = heapq.heappop(open_set)
+        entry = heapq.heappop(open_set)
+        _, _, _, g, current = entry
 
         # Lazy deletion: skip stale entries for which a cheaper g was found.
         if g != g_score[current]:
             continue
+
+        if trace is not None:
+            candidates = sorted([entry] + [e for e in open_set if e[3] == g_score[e[4]]])
+            trace.append(_trace_step(current, came_from.get(current),
+                                     [(e[4], e[3], e[1], e[0]) for e in candidates]))
 
         expanded += 1
         if record:
@@ -137,13 +161,13 @@ def astar(grid, start, goal, heuristic=None, weight=1.0, name=None, record=True)
                         (time.perf_counter() - t0) * 1000, order)
 
 
-def dijkstra(grid, start, goal, record=True):
+def dijkstra(grid, start, goal, record=True, trace=None):
     """Uniform-cost search: A* with h = 0. Always optimal, explores the most."""
-    return astar(grid, start, goal, heuristic="zero", name="Dijkstra", record=record)
+    return astar(grid, start, goal, heuristic="zero", name="Dijkstra", record=record, trace=trace)
 
 
 # ------------------------------------------------------------- baselines
-def greedy_best_first(grid, start, goal, heuristic=None, record=True):
+def greedy_best_first(grid, start, goal, heuristic=None, record=True, trace=None):
     """Greedy Best-First Search: always expands the node that LOOKS closest
     to the goal (lowest h), ignoring the cost already paid (g).
 
@@ -158,13 +182,19 @@ def greedy_best_first(grid, start, goal, heuristic=None, record=True):
     tie = count()
     open_set = [(h(start, goal), next(tie), start)]
     came_from = {}
+    g_score = {start: 0}          # only tracked for reporting; Greedy ignores it
     discovered = {start}
     expanded = 0
     max_frontier = 1
     order = []
 
     while open_set:
-        _, _, current = heapq.heappop(open_set)
+        entry = heapq.heappop(open_set)
+        current = entry[2]
+        if trace is not None:
+            candidates = sorted([entry] + open_set)
+            trace.append(_trace_step(current, came_from.get(current),
+                                     [(e[2], g_score[e[2]], e[0], e[0]) for e in candidates]))
         expanded += 1
         if record:
             order.append(current)
@@ -175,10 +205,11 @@ def greedy_best_first(grid, start, goal, heuristic=None, record=True):
                                 expanded, max_frontier,
                                 (time.perf_counter() - t0) * 1000, order)
 
-        for nbr, _ in grid.neighbors(current):
+        for nbr, step in grid.neighbors(current):
             if nbr not in discovered:
                 discovered.add(nbr)
                 came_from[nbr] = current
+                g_score[nbr] = g_score[current] + step
                 heapq.heappush(open_set, (h(nbr, goal), next(tie), nbr))
         max_frontier = max(max_frontier, len(open_set))
 

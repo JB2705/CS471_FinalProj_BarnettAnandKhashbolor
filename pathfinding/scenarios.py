@@ -66,6 +66,46 @@ SCENARIOS = {
     },
 }
 
+# Small maps for the step-by-step demo: few enough cells that every score
+# fits on screen, and each one shows a different way the algorithms differ.
+STEP_SCENARIOS = {
+    "step_threat": {
+        "title": "Threat zone",
+        "description": "The straight line to G crosses an enemy-observed area (cost 15 per square). "
+                       "Going around is longer but much cheaper.",
+        "rows": [
+            "............",
+            "....tttt....",
+            "S...tttt...G",
+            "....tttt....",
+            "............",
+        ],
+    },
+    "step_road": {
+        "title": "Mud or road",
+        "description": "The direct route is through mud (cost 6). A road (cost 1) runs just below it.",
+        "rows": [
+            "............",
+            "S..mmmmmm..G",
+            ".==========.",
+            "............",
+        ],
+    },
+    "step_deadend": {
+        "title": "Dead end",
+        "description": "A wall pocket faces the start. Heading straight for G leads into it.",
+        "rows": [
+            "...........",
+            "....####...",
+            ".......#...",
+            "S......#..G",
+            ".......#...",
+            "....####...",
+            "...........",
+        ],
+    },
+}
+
 # Dynamic scenario: convoy on the road; an IED report closes the road ahead,
 # then an area comes under enemy observation.
 MISSION = {
@@ -95,6 +135,8 @@ def load_scenario(name, diagonal=False):
     """Return (grid, start, goal) for a named scenario."""
     if name == "convoy_replanning":
         return Grid.from_strings(MISSION["rows"], diagonal=diagonal)
+    if name in STEP_SCENARIOS:
+        return Grid.from_strings(STEP_SCENARIOS[name]["rows"], diagonal=diagonal)
     return Grid.from_strings(SCENARIOS[name]["rows"], diagonal=diagonal)
 
 

@@ -262,6 +262,37 @@ class TestReplanning(unittest.TestCase):
         self.assertEqual(grid.to_strings(), before)
 
 
+class TestDecisionTrace(unittest.TestCase):
+    """The step-by-step demo shows these traces, so they must match the search."""
+
+    def test_trace_matches_search(self):
+        from pathfinding.scenarios import STEP_SCENARIOS
+        for name in STEP_SCENARIOS:
+            grid, s, g = load_scenario(name)
+            for fn in (astar, greedy_best_first, dijkstra):
+                trace = []
+                r = fn(grid, s, g, trace=trace)
+                self.assertEqual(len(trace), r.nodes_expanded)
+                self.assertEqual([t["chosen"] for t in trace], r.expansion_order)
+                for t in trace:
+                    scores = [c["score"] for c in t["frontier"]]
+                    self.assertEqual(t["frontier"][0]["cell"], t["chosen"])
+                    self.assertEqual(scores[0], min(scores))      # picked the lowest score
+                    cells = [c["cell"] for c in t["frontier"]]
+                    self.assertEqual(len(cells), len(set(cells)))  # no duplicates
+
+    def test_trace_scores_follow_each_rule(self):
+        grid, s, g = load_scenario("step_threat")
+        for fn, rule in ((astar, lambda c: c["g"] + c["h"]),
+                         (greedy_best_first, lambda c: c["h"]),
+                         (dijkstra, lambda c: c["g"])):
+            trace = []
+            fn(grid, s, g, trace=trace)
+            for t in trace:
+                for c in t["frontier"]:
+                    self.assertAlmostEqual(c["score"], rule(c), places=2)
+
+
 class TestReproducibility(unittest.TestCase):
     def test_map_generation_is_deterministic(self):
         a = generate_map(40, 0.25, 7)

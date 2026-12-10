@@ -63,34 +63,38 @@ by who will actually defend them; the split below is only a suggestion.
 
 ---
 
-## Demo script (about 2 minutes)
+## Demo script (about 2½ minutes)
 
 **Before class:** run `python3 demo/server.py` and leave the tab open. Keep
 `demo/backup_demo.html` open in a second tab, and the figures folder in a
-third window.
+third window. Use the → key to step through, so you can face the audience.
 
-1. **Valley ambush → Run.** "Each panel shows the squares each algorithm
-   examined. Greedy (green) heads straight at the goal, examines 30 squares,
-   and drives through 10 threat squares at a cost of 180. A\* finds the
-   cost-52 route around the valley. Dijkstra finds the same route but
-   examines 226 squares to A\*'s 158."
-2. **Interactive edit.** Pick the *impassable* brush and paint a wall across
-   A\*'s southern detour, then press Run. "A\* now picks the next-best route
-   under the new constraints." (Or paint threat squares over its route.)
-3. **River crossing → Run.** "BFS and Greedy wade the enemy-covered ford: 6
-   steps, but 3 threat squares. A\* takes the bridge: 40 steps, but cheaper and
-   unexposed. Fewest steps is not the same as cheapest."
-4. **Dynamic hazards tab → Run.** "At t=6 an IED report closes the road.
-   Without replanning (right), the convoy drives into the block and the
-   mission fails. With replanning (left), it reroutes north. At t=14 an
-   observation post covers the road, and it reroutes again, reaching the
-   goal at cost 58."
-5. *(Optional)* Tick **Diagonal moves** to show that the octile heuristic
-   finds shorter paths.
+1. **Threat zone, Step 0.** "Three algorithms, same map, same rule: each
+   step, pick the lowest-scoring square from the frontier. The only
+   difference is the score. A\* uses g + h, Greedy uses only h, Dijkstra
+   uses only g."
+2. **Press → about 5 times.** Point at each panel's "Picks …" box.
+   - "Greedy's numbers are only h, the distance to G, so it heads straight
+     for the threat zone."
+   - "Dijkstra's numbers are only g, so it spreads out evenly in every
+     direction, like a ripple."
+   - "A\* adds the two. Here it picks D3 because 5 + 9 = 14 is the lowest
+     option in its table."
+3. **Press Play** and let it run, or **Skip to end**. Read the final
+   comparison: "Greedy found G first, after 12 steps, but its route costs
+   2.5× more and crosses 4 threat squares. Dijkstra and A\* both find the
+   cheapest route, cost 30, but A\* needed 23 steps to Dijkstra's 53. That
+   is the heuristic doing its job."
+4. **Mud or road** (optional, 30 seconds): Greedy wades through the mud
+   because the mud looks closer. A\* takes the road.
+5. **Replanning** (30 seconds, on the slide): show
+   `results/figures/mission_convoy_replanning.png`. "At t = 6 an IED report
+   closes the road. Without replanning the convoy is blocked. With
+   replanning it reroutes and reaches the goal."
 
-**If anything fails:** switch to the `backup_demo.html` tab, which works with
-no server and no network and shows the same scenarios. If the laptop itself
-fails, show the PNGs in `results/figures/` (all on the slides).
+**If anything fails:** switch to the `backup_demo.html` tab, which works
+offline and behaves identically. If the laptop itself fails, show the PNGs
+in `results/figures/`.
 
 ---
 
