@@ -72,7 +72,6 @@
 </head>
 <body>
 <header>
-  <a id="advanced-link" href="/advanced">Advanced demo (paint maps, big scenarios, dynamic hazards) →</a>
   <h1>Step by step: how each algorithm chooses its next move</h1>
   <p>CS471 · Barnett · Anand · Khashbolor — A* tactical route planning</p>
 </header>
@@ -306,7 +305,6 @@ function choose(name) {
 async function init() {
   $("terrain-key").innerHTML = Object.values(TERRAIN).map((t) =>
     `<span><span class="sw" style="background:${t.color}"></span>${t.name}${t.cost ? " " + t.cost : ""}</span>`).join("");
-  if (OFFLINE) $("advanced-link").href = "backup_advanced.html";
   try {
     DATA = OFFLINE ? STEP_DATA : await (await fetch("/api/steps")).json();
   } catch (e) {

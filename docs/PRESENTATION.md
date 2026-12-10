@@ -87,8 +87,9 @@ third window. Use the → key to step through, so you can face the audience.
    is the heuristic doing its job."
 4. **Mud or road** (optional, 30 seconds): Greedy wades through the mud
    because the mud looks closer. A\* takes the road.
-5. **Advanced → Dynamic hazards → Run** (30 seconds). "At t = 6 an IED
-   report closes the road. Without replanning the convoy is blocked. With
+5. **Replanning** (30 seconds, on the slide): show
+   `results/figures/mission_convoy_replanning.png`. "At t = 6 an IED report
+   closes the road. Without replanning the convoy is blocked. With
    replanning it reroutes and reaches the goal."
 
 **If anything fails:** switch to the `backup_demo.html` tab, which works

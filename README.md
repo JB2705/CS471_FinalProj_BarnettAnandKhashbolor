@@ -67,14 +67,11 @@ decision:
 Controls: **◀ Back**, **Next step ▶**, **Play** (or space), **Skip to end**,
 **Restart**.
 
-**Advanced page** (link at the top right, or `/advanced`): bigger
-scenarios, painting your own terrain, BFS and Weighted A\*, and the
-**dynamic hazards** replanning demo.
-
-**Backup with no server or network:** open `demo/backup_demo.html` (the
-step-by-step page) or `demo/backup_advanced.html` directly in a browser.
-Their results were pre-computed by the Python code. To rebuild them, run
-`python3 demo/server.py --export`.
+**Backup with no server or network:** open `demo/backup_demo.html` directly
+in a browser. It behaves the same, with the results pre-computed by the
+Python code. To rebuild it, run `python3 demo/server.py --export`. The
+larger scenarios and the convoy replanning mission are shown as figures in
+`results/figures/`.
 
 ## Repository layout
 
@@ -89,7 +86,7 @@ pathfinding/            the AI agent (standard library only)
 tests/test_pathfinding.py   unit tests (correctness, admissibility, baselines, replanning)
 experiments.py          experiments E1–E4 -> results/*.csv, results/summary.md
 plot_results.py         figures -> results/figures/
-demo/                   live demo server, step-by-step page, advanced page, offline backups
+demo/                   step-by-step demo: server, page, offline backup
 docs/REPORT.md          final technical report (source of the PDF)
 docs/PRESENTATION.md    slide outline, demo script, technical-defense prep
 astar_tests.py          phase-1 prototype: A* on a hand-made weighted graph
