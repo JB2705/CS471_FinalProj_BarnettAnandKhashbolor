@@ -29,7 +29,7 @@ the standard library; matplotlib is needed only to redraw the figures.
 git clone https://github.com/JB2705/CS471_FinalProj_BarnettAnandKhashbolor.git
 cd CS471_FinalProj_BarnettAnandKhashbolor
 
-python3 -m unittest discover -s tests -v   # 31 unit tests (~2 s)
+python3 -m unittest discover -s tests -v   # 33 unit tests (~2 s)
 python3 experiments.py                     # all experiments -> results/ (~30 s)
 python3 demo/server.py                     # live demo -> http://localhost:8471
 ```
@@ -44,21 +44,37 @@ python3 -m venv .venv
 
 ## Live demo
 
-`python3 demo/server.py` opens a browser page driven by the Python code:
+```bash
+python3 demo/server.py        # opens http://localhost:8471 (Ctrl+C to stop)
+```
 
-- **Compare algorithms:** pick a scenario, press **Run**, and watch A\*,
-  Dijkstra and Greedy search side by side. Shaded cells are the nodes each
-  algorithm expanded, and the black line is the route it chose. Use the
-  **Paint** buttons to draw threat zones, walls or terrain, or to move the
-  start and goal, then run it again.
-- **Dynamic hazards:** a convoy follows its route while intelligence reports
-  arrive. With replanning it reroutes and reaches the goal. Without
-  replanning it hits the IED block and the mission fails.
+**Main page: step-by-step comparison.** A\*, Greedy Best-First and Dijkstra
+run side by side on small maps (*Threat zone*, *Mud or road*, *Dead end*).
+Press **Next step**, or use the → key, and every algorithm makes exactly one
+decision:
 
-**Backup demo (no server, no network):** open `demo/backup_demo.html` directly
-in any browser. It contains the same scenarios with results pre-computed by
-the Python code. To rebuild it, run `python3 demo/server.py --export`. Static
-figures are in `results/figures/`.
+- The squares on its **frontier** are outlined, each showing the score the
+  algorithm uses: **A\* uses g + h**, **Greedy uses h only**, and **Dijkstra
+  uses g only**. Here g is the cost already paid and h is the estimated cost
+  left.
+- The square it **picks** is filled in, and a panel underneath explains why
+  (for example *g + h = 5 + 9 = 14, the lowest of 8 options*). A table lists
+  the top choices with g, h and the score; columns the algorithm ignores are
+  greyed out.
+- At the end, each panel shows its route and a final table compares steps,
+  route cost and threat squares crossed.
+
+Controls: **◀ Back**, **Next step ▶**, **Play** (or space), **Skip to end**,
+**Restart**.
+
+**Advanced page** (link at the top right, or `/advanced`): bigger
+scenarios, painting your own terrain, BFS and Weighted A\*, and the
+**dynamic hazards** replanning demo.
+
+**Backup with no server or network:** open `demo/backup_demo.html` (the
+step-by-step page) or `demo/backup_advanced.html` directly in a browser.
+Their results were pre-computed by the Python code. To rebuild them, run
+`python3 demo/server.py --export`.
 
 ## Repository layout
 
@@ -73,7 +89,7 @@ pathfinding/            the AI agent (standard library only)
 tests/test_pathfinding.py   unit tests (correctness, admissibility, baselines, replanning)
 experiments.py          experiments E1–E4 -> results/*.csv, results/summary.md
 plot_results.py         figures -> results/figures/
-demo/                   live demo server + page, offline backup page
+demo/                   live demo server, step-by-step page, advanced page, offline backups
 docs/REPORT.md          final technical report (source of the PDF)
 docs/PRESENTATION.md    slide outline, demo script, technical-defense prep
 astar_tests.py          phase-1 prototype: A* on a hand-made weighted graph

@@ -1,10 +1,13 @@
 """
 Live demo server. Standard library only, so nothing to install.
 
-    python3 demo/server.py                 # then open http://localhost:8471
+    python3 demo/server.py                 # opens http://localhost:8471
+                                           #   /          step-by-step comparison (main demo)
+                                           #   /advanced  full demo: paint maps, big scenarios,
+                                           #              dynamic hazards
     python3 demo/server.py --port 9000
-    python3 demo/server.py --export        # write demo/backup_demo.html (works offline,
-                                           # no server; pre-computed scenarios only)
+    python3 demo/server.py --export        # write demo/backup_demo.html and
+                                           # demo/backup_advanced.html (work offline)
 
 The browser page draws the grid and animates the search; every path, cost and
 expansion order comes from the Python code in pathfinding/ via this server.
@@ -23,7 +26,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 from pathfinding import (Grid, HazardEvent, astar, bfs_fewest_steps, dijkstra,  # noqa: E402
                          greedy_best_first, run_mission, threat_exposure)
-from pathfinding.scenarios import MISSION, SCENARIOS  # noqa: E402
+from pathfinding.scenarios import MISSION, SCENARIOS, STEP_SCENARIOS  # noqa: E402
 
 ALGS = {
     "astar": ("A*", lambda g, s, t: astar(g, s, t)),
@@ -75,6 +78,24 @@ def mission(rows, events, diagonal=False):
     return out
 
 
+def step_data():
+    """Decision-by-decision traces of A*, Greedy and Dijkstra on the small maps."""
+    out = {}
+    for name, sc in STEP_SCENARIOS.items():
+        grid, start, goal = Grid.from_strings(sc["rows"])
+        runs = []
+        for key, label, fn in (("astar", "A*", astar), ("greedy", "Greedy Best-First", greedy_best_first),
+                               ("dijkstra", "Dijkstra", dijkstra)):
+            trace = []
+            r = fn(grid, start, goal, record=False, trace=trace)
+            runs.append({"key": key, "name": label, "trace": trace, "path": r.path,
+                         "cost": _num(r.cost), "steps": r.nodes_expanded,
+                         "threat_cells": threat_exposure(grid, r.path)})
+        out[name] = {"title": sc["title"], "description": sc["description"], "rows": sc["rows"],
+                     "start": start, "goal": goal, "min_cost": grid.min_cost, "runs": runs}
+    return out
+
+
 def scenario_list():
     data = {k: {"title": v["title"], "description": v["description"], "rows": v["rows"]}
             for k, v in SCENARIOS.items()}
@@ -95,9 +116,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
-            with open(os.path.join(HERE, "index.html"), "rb") as f:
+        pages = {"/": "index.html", "/index.html": "index.html",
+                 "/advanced": "advanced.html", "/advanced.html": "advanced.html"}
+        if self.path in pages:
+            with open(os.path.join(HERE, pages[self.path]), "rb") as f:
                 self._send(200, f.read(), "text/html; charset=utf-8")
+        elif self.path == "/api/steps":
+            self._send(200, step_data())
         elif self.path == "/api/scenarios":
             self._send(200, scenario_list())
         else:
@@ -124,7 +149,19 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def export_backup(path):
-    """Pre-compute every scenario and embed it in a standalone HTML file."""
+    """Pre-compute every scenario and embed it in standalone HTML files:
+    `path` (step-by-step demo) and backup_advanced.html (full demo)."""
+    with open(os.path.join(HERE, "index.html")) as f:
+        html = f.read()
+    html = html.replace("<!--EMBED-->",
+                        "<script>window.STEP_DATA = " + json.dumps(step_data()) + ";</script>")
+    with open(path, "w") as f:
+        f.write(html)
+    print(f"wrote {path} ({os.path.getsize(path) // 1024} KB) — open it directly in a browser")
+    _export_advanced(os.path.join(os.path.dirname(path), "backup_advanced.html"))
+
+
+def _export_advanced(path):
     data = {"scenarios": scenario_list(), "solved": {}, "missions": {}}
     for name, sc in data["scenarios"].items():
         for diagonal in (False, True):
@@ -132,7 +169,7 @@ def export_backup(path):
             data["solved"][key] = solve(sc["rows"], list(ALGS), diagonal)
             if sc.get("mission"):
                 data["missions"][key] = mission(sc["rows"], sc["events"], diagonal)
-    with open(os.path.join(HERE, "index.html")) as f:
+    with open(os.path.join(HERE, "advanced.html")) as f:
         html = f.read()
     html = html.replace("<!--EMBED-->",
                         "<script>window.DEMO_DATA = " + json.dumps(data) + ";</script>")
