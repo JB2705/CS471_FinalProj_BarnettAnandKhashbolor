@@ -6,35 +6,27 @@ Repository: `github.com/JB2705/CS471_FinalProj_BarnettAnandKhashbolor` (tag `fin
 
 ## 1. Operational problem and project objectives
 
-A ground unit (a convoy or a dismounted patrol) has to move from a start
-point to an objective across mixed terrain. The shortest route on the map
-is often not the best one. Roads are fast. Forest and mud are slow. Some
-areas are under enemy observation or fire, where every minute of exposure
-adds risk. Rivers, buildings and minefields cannot be crossed at all.
-Planners need a route that keeps **total cost** low, where cost combines
-time, effort and exposure. That route has to be computed quickly enough
-to be recomputed when new intelligence changes the picture.
+A ground unit (a person or a vehicle) has to move from a start point to an objective across mixed terrain. 
+The shortest route on the map is often not the best one. Roads are fast. Forest and mud are slow. 
+Some areas are risky and dangerous, being under enemy observation or fire. 
+Rivers, buildings and minefields cannot be crossed at all.
+Planners need a route that keeps total cost low, where cost combines time, effort and risk. 
+That route has to be computed quickly enough to be recomputed when new hazards appear. 
 
-We model the area as a 2D grid. Each cell has a cost to enter it: road 1,
-open ground 2, forest 4, mud 6, threat 15, or impassable. The threat cost
-of 15 means one cell of exposure is "worth" 7.5 cells of open ground. That
-value expresses the commander's tolerance for risk and can be changed.
-
-**Objectives.**
-(1) Implement an agent that always returns a **minimum-cost** route when
-one exists.
-(2) Compare it quantitatively against simpler baselines on route quality
-and computational effort.
-(3) Measure how the choice of heuristic affects the guarantees.
-(4) Show that the agent can **replan** when hazards appear mid-mission.
-(5) Identify the limitations and failure cases that matter operationally.
+**Our Objectives.**
+ (1) Implement an agent that always returns a minimum-cost route when one exists. 
+ (2) Compare it quantitatively against simpler baselines on route quality and computational effort. 
+ (3) Measure how the choice of heuristic affects the guarantees. 
+ (4) Show that the agent can replan when hazards appear mid-mission. 
+ (5) Identify the limitations and failure cases that matter operationally. 
+We model the area as a 2D grid. Each cell has a cost to enter it: road 1, open ground 2, forest 4, mud 6, threat 15, or impassable. 
 
 ## 2. AI algorithm and implementation approach
 
-**A\* search.** A\* is an informed search algorithm. It expands the frontier
-node with the lowest **f(n) = g(n) + h(n)**. Here g(n) is the cheapest cost
+**A\* search.** This is the baseline algorithm we have chosen to solve this pathfinding problem. A\* is an informed search algorithm. It expands the frontier
+node with the lowest **f(n) = g(n) + h(n)**. Here g(n) is representative of the cheapest cost
 found so far from the start to n, and h(n) is an estimate of the remaining
-cost from n to the goal. If h is **admissible** (it never overestimates the
+cost from n to the goal, a heuristic. If h is **admissible** (it never overestimates the
 true remaining cost h\*(n)), the first time A\* removes the goal from the
 frontier, its cost is optimal. If h is also **consistent**
 (h(n) ≤ c(n,m) + h(m) for every move n→m), no node ever needs to be
@@ -45,7 +37,7 @@ deterministic shortest-path problem with non-negative costs. That is exactly
 the setting where A\* is complete and optimal. A\* also uses fewer nodes
 than uninformed search whenever h carries useful information.
 
-**Heuristic.** The unit moves in 4 directions, so the minimum number of
+**Heuristic.** The unit moves in 4 directions (NESW), so the minimum number of
 moves to the goal is the Manhattan distance |Δrow| + |Δcol|. Each move costs
 at least the cheapest terrain cost on the map, `min_cost`. So:
 
@@ -76,7 +68,7 @@ Intelligence reports (`HazardEvent`s) change cells to impassable or to the
 threat cost at given times. If a change touches the rest of the planned
 route, the agent re-runs A\* from its **current** cell on the updated map.
 
-**Verification.** 31 unit tests (`tests/test_pathfinding.py`) check:
+**Testing.** 31 unit tests (`tests/test_pathfinding.py`) check:
 
 - A\*'s cost equals Dijkstra's on 80 random maps, with both 4- and 8-direction movement.
 - Every returned path is legal, and its cost matches the cost recomputed by walking it.
