@@ -90,7 +90,59 @@ demo/                   step-by-step demo: server, page, offline backup
 docs/REPORT.md          final technical report (source of the PDF)
 docs/PRESENTATION.md    slide outline, demo script, technical-defense prep
 astar_tests.py          phase-1 prototype: A* on a hand-made weighted graph
+astar_visual.py         phase-1 prototype extended: more tests, grid mazes, plots, step viewer
+astar_compare.html      offline page: Dijkstra vs A* side by side on a maze, step by step
+astar_results.png       figure from astar_visual.py: graph tests 1–4
+astar_grid.png          figure from astar_visual.py: grid mazes, A* vs Dijkstra
+astar_test2.gif         figure from astar_visual.py: test 2 animated
 ```
+
+## Phase-1 prototype and visualizations
+
+`astar_visual.py` extends the original `astar_tests.py` prototype (which is
+left unchanged) with more tests and pictures that show *how* A\* searches.
+Its `astar()` has the same logic, and also returns the order in which nodes
+were expanded and can record a snapshot of the queue after every expansion.
+
+```bash
+pip3 install matplotlib networkx
+python3 astar_visual.py          # prints 7 tests, saves 3 figures, opens 3 windows
+```
+
+| Test | What it checks | Result |
+|---|---|---|
+| 1 | Basic weighted graph, h = 0 (behaves like Dijkstra) | A→D→E→G, cost 6 |
+| 2 | Competing routes: the cheapest route has more edges | A→D→C→E→G, cost 6 |
+| 3A | Missing edge forces an alternative route | A→D→E→G, cost 5 |
+| 3B | Goal unreachable | no path, cost ∞ |
+| 4 | Admissible but inconsistent h forces A\* to **reopen** a node | S→B→A→G, cost 6 (a version that never reopens returns 8) |
+| 5A | Grid maze, single wall: A\* (Manhattan) vs Dijkstra | same cost 17; 87 vs 208 cells expanded (58 % fewer) |
+| 5B | Grid maze, U-shaped trap facing the start | same cost 23; 142 vs 188 cells expanded (24 % fewer) |
+
+Three windows open:
+
+- **Summary figure** (`astar_results.png`): tests 1–4 with the final path,
+  explored and never-explored nodes, the expansion order (`#n`), edge costs and
+  each node's h.
+- **Grid comparison** (`astar_grid.png`): each maze searched by A\* and by
+  Dijkstra side by side.
+- **Step viewer** for test 2: **Restart**, **◀ Prev**, **Play**, **Next ▶**
+  (or ← → and space). It shows the queue sorted by f with g, h and f at every
+  step. An auto-playing copy is saved as `astar_test2.gif`.
+
+Lessons from the grid tests: A\* only beats Dijkstra when h separates the
+cells. When the start and goal are in opposite corners of an open grid,
+almost every cell ties on f and A\* expands nearly as much as Dijkstra. A wall
+facing the start (test 5B) also cuts the advantage, because h cannot see walls.
+
+**Dijkstra vs A\* stepper.** Open `astar_compare.html` in any browser (no
+server, no network). Both algorithms run on the same maze and each **Next
+step** expands one cell on each board; Back, Play, Finish and a slider move
+through the search. **Show g, h, f** prints the values in every reached cell.
+Presets: *Wall*, *U-trap*, *Corners* (the tie case: A\* gains nothing) and
+*Empty*. Click or drag to draw walls, or move the start and goal. Its search
+uses the same queue order and tie-breaking as `astar()` and gives identical
+expansion counts on all presets.
 
 ## Experiments
 
