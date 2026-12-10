@@ -20,7 +20,7 @@ and the agent **replans** from where it is.
 | Threat (enemy observation) | `t` | 15 |
 | Impassable (building, river, minefield) | `#` | — |
 
-## Quick start
+## Quick start and demos
 
 Requires **Python 3.9+**. The algorithm, tests, experiments and demo use only
 the standard library; matplotlib is needed only to redraw the figures.
@@ -73,7 +73,7 @@ Python code. To rebuild it, run `python3 demo/server.py --export`. The
 larger scenarios and the convoy replanning mission are shown as figures in
 `results/figures/`.
 
-## Repository layout
+## Repository layout-All Reports and important documents are found in the docs folder
 
 ```
 pathfinding/            the AI agent (standard library only)
@@ -161,11 +161,3 @@ size, runtime, threat cells entered, mission success rate, and regret (cost
 paid ÷ the best cost possible with hindsight). Everything is reported as
 mean ± 95 % confidence interval. The headline numbers are in
 [`results/summary.md`](results/summary.md).
-
-## Submitted version
-
-The graded version is the git tag **`final`**:
-
-```bash
-git checkout final
-```
