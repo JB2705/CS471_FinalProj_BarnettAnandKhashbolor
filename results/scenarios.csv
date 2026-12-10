@@ -1,0 +1,18 @@
+scenario,algorithm,cost,steps,nodes_expanded,threat_cells
+valley_ambush,A*,52,35,158,0
+valley_ambush,Dijkstra,52,35,226,0
+valley_ambush,Greedy Best-First,180,29,30,10
+valley_ambush,BFS (fewest steps),180,29,255,10
+valley_ambush,Weighted A* (w=2),52,35,66,0
+river_crossing,A*,41,40,101,0
+river_crossing,Dijkstra,41,40,163,0
+river_crossing,Greedy Best-First,49,6,7,3
+river_crossing,BFS (fewest steps),49,6,42,3
+river_crossing,Weighted A* (w=2),49,6,67,3
+urban_block,A*,89,49,120,0
+urban_block,Dijkstra,89,49,149,0
+urban_block,Greedy Best-First,162,45,59,6
+urban_block,BFS (fewest steps),150,41,151,6
+urban_block,Weighted A* (w=2),89,49,82,0
+convoy_replanning,A* + replanning,58,35,282,
+convoy_replanning,A* (no replanning),"FAILED (route blocked at (3, 14))",13,30,

@@ -1,0 +1,360 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Final Report</title><style>
+@page { size: Letter; margin: 0.7in 0.75in; }
+body { font: 10.5pt/1.42 "Times New Roman", Georgia, serif; color: #111; }
+h1 { font-size: 17pt; margin: 0 0 2pt; }
+h1 + p { text-align: left; }
+h2 { font-size: 12.5pt; margin: 13pt 0 4pt; border-bottom: 1px solid #bbb; padding-bottom: 2pt; }
+p { margin: 4pt 0; text-align: justify; }
+ul, ol { margin: 3pt 0; padding-left: 20pt; }
+li { margin: 1.5pt 0; }
+table { border-collapse: collapse; margin: 6pt auto; font-size: 9.2pt; }
+th, td { border-bottom: 1px solid #ccc; padding: 2.5pt 7pt; text-align: left; }
+th { border-bottom: 1.5px solid #333; }
+img { display: block; margin: 6pt auto; }
+code, pre { font-family: Menlo, Consolas, monospace; font-size: 8.6pt; }
+pre { background: #f4f4f4; padding: 6pt 8pt; border-radius: 4px; }
+</style></head><body><h1>A* Search for Risk-Aware Tactical Route Planning</h1>
+<p><strong>CS471 Final Project — Technical Report</strong><br>
+Barnett · Anand · Khashbolor · December 2026<br>
+Repository: <code>github.com/JB2705/CS471_FinalProj_BarnettAnandKhashbolor</code> (tag <code>final</code>)</p>
+<h2>1. Operational problem and project objectives</h2>
+<p>A ground unit (a convoy or a dismounted patrol) has to move from a start
+point to an objective across mixed terrain. The shortest route on the map
+is often not the best one. Roads are fast. Forest and mud are slow. Some
+areas are under enemy observation or fire, where every minute of exposure
+adds risk. Rivers, buildings and minefields cannot be crossed at all.
+Planners need a route that keeps <strong>total cost</strong> low, where cost combines
+time, effort and exposure. That route has to be computed quickly enough
+to be recomputed when new intelligence changes the picture.</p>
+<p>We model the area as a 2D grid. Each cell has a cost to enter it: road 1,
+open ground 2, forest 4, mud 6, threat 15, or impassable. The threat cost
+of 15 means one cell of exposure is "worth" 7.5 cells of open ground. That
+value expresses the commander's tolerance for risk and can be changed.</p>
+<p><strong>Objectives.</strong>
+(1) Implement an agent that always returns a <strong>minimum-cost</strong> route when
+one exists.
+(2) Compare it quantitatively against simpler baselines on route quality
+and computational effort.
+(3) Measure how the choice of heuristic affects the guarantees.
+(4) Show that the agent can <strong>replan</strong> when hazards appear mid-mission.
+(5) Identify the limitations and failure cases that matter operationally.</p>
+<h2>2. AI algorithm and implementation approach</h2>
+<p><strong>A* search.</strong> A* is an informed search algorithm. It expands the frontier
+node with the lowest <strong>f(n) = g(n) + h(n)</strong>. Here g(n) is the cheapest cost
+found so far from the start to n, and h(n) is an estimate of the remaining
+cost from n to the goal. If h is <strong>admissible</strong> (it never overestimates the
+true remaining cost h*(n)), the first time A* removes the goal from the
+frontier, its cost is optimal. If h is also <strong>consistent</strong>
+(h(n) ≤ c(n,m) + h(m) for every move n→m), no node ever needs to be
+expanded twice.</p>
+<p>We chose A* because the problem is a single-agent, fully observable,
+deterministic shortest-path problem with non-negative costs. That is exactly
+the setting where A* is complete and optimal. A* also uses fewer nodes
+than uninformed search whenever h carries useful information.</p>
+<p><strong>Heuristic.</strong> The unit moves in 4 directions, so the minimum number of
+moves to the goal is the Manhattan distance |Δrow| + |Δcol|. Each move costs
+at least the cheapest terrain cost on the map, <code>min_cost</code>. So:</p>
+<p>h(n) = min_cost × (|r_n − r_goal| + |c_n − c_goal|)</p>
+<p>This never overestimates (admissible). Each move changes the Manhattan
+distance by exactly 1 and costs at least <code>min_cost</code>, so h is also
+consistent. Without the <code>min_cost</code> factor, plain Manhattan distance would
+overestimate on any map whose cheapest terrain costs less than 1. When
+diagonal moves are enabled (each costs √2 × the terrain cost), Manhattan
+distance <strong>does</strong> overestimate. For that case we use the octile distance
+max(Δr, Δc) + (√2 − 1)·min(Δr, Δc), scaled the same way.</p>
+<p><strong>Implementation</strong> (<code>pathfinding/</code>, Python standard library only). The grid
+is a 2D list of costs, with <code>None</code> marking impassable cells. A* uses a
+binary heap ordered by (f, h, insertion counter). Breaking ties on the
+smaller h makes the search push toward the goal on plateaus, and the
+counter keeps the ordering deterministic. The algorithm uses <em>lazy
+deletion</em>: when a cheaper path to a node is found, a new heap entry is
+pushed, and stale entries are skipped when they are popped. A node whose g
+improves is therefore re-expanded, which keeps A* optimal even with an
+admissible heuristic that is not consistent. Every algorithm returns the
+same <code>SearchResult</code> record (path, cost, nodes expanded, peak frontier size,
+runtime and expansion order), so all algorithms are measured identically.</p>
+<p><strong>Replanning</strong> (<code>replanning.py</code>). The agent moves one cell per time step.
+Intelligence reports (<code>HazardEvent</code>s) change cells to impassable or to the
+threat cost at given times. If a change touches the rest of the planned
+route, the agent re-runs A* from its <strong>current</strong> cell on the updated map.</p>
+<p><strong>Verification.</strong> 31 unit tests (<code>tests/test_pathfinding.py</code>) check:</p>
+<ul>
+<li>A*'s cost equals Dijkstra's on 80 random maps, with both 4- and 8-direction movement.</li>
+<li>Every returned path is legal, and its cost matches the cost recomputed by walking it.</li>
+<li>Manhattan is admissible and consistent on 4-connected maps. Admissibility is checked exhaustively against exact distances to the goal from a reverse Dijkstra search.</li>
+<li>Manhattan is <em>not</em> admissible on 8-connected maps (a deliberate failure-case test).</li>
+<li>Weighted A*'s cost stays within its w × optimal bound.</li>
+<li>The baselines are never better than optimal.</li>
+<li>The edge cases behave correctly: unreachable goal, start = goal, invalid endpoints.</li>
+<li>Replanning succeeds where following the original plan fails.</li>
+<li>The random map generator is deterministic.</li>
+</ul>
+<h2>3. Experimental design and baselines</h2>
+<p><strong>Baselines.</strong></p>
+<ul>
+<li><strong>Greedy Best-First Search</strong> expands the node with the lowest h only. It
+  is a natural "head straight for the objective" heuristic planner: fast,
+  but it ignores the cost already paid.</li>
+<li><strong>Breadth-first search</strong> returns the route with the fewest moves and
+  ignores terrain. This models planning by distance on the map alone.</li>
+<li><strong>Dijkstra's algorithm</strong> is A* with h = 0. It is optimal and serves as
+  the ground truth for optimality and as the "no heuristic" reference for
+  effort.</li>
+<li><strong>Weighted A*</strong> (f = g + 2h) trades optimality for speed; its cost is
+  bounded by 2 × optimal.</li>
+</ul>
+<p><strong>Dataset.</strong> Maps are generated by <code>generate_map(size, density, seed)</code>:
+patches of forest, mud and threat, a road that wanders across the map, then
+wall segments and scattered impassable cells up to the target obstacle
+density. The start is at the top-left and the goal at the bottom-right; a
+map is regenerated if the goal cannot be reached. Generation is fully
+deterministic, so every result can be reproduced.</p>
+<p><strong>Experiments.</strong></p>
+<ul>
+<li><strong>E1:</strong> 450 maps (20², 40², 80² cells × 10/20/30 % obstacles × 50 seeds),
+  all five algorithms.</li>
+<li><strong>E2:</strong> heuristic ablation on 100 maps (40×40, 20 % obstacles), with 4- and
+  8-direction movement.</li>
+<li><strong>E3:</strong> 200 missions (40×40, 15 % obstacles). Each mission gets two reports
+  on its original route: a 3×3 area becomes impassable a third of the way
+  along, and a 5×5 area comes under enemy observation two thirds of the way
+  along.</li>
+<li><strong>E4:</strong> the E2 maps with roads converted to open ground, to test how
+  informative the heuristic is.</li>
+</ul>
+<p><strong>Metrics.</strong> Path cost; cost ÷ optimal cost (1.00 = optimal); % of maps
+solved optimally; nodes expanded (computational effort, independent of the
+machine); peak frontier size (memory); wall-clock runtime; threat cells
+entered (exposure); mission success rate; and <strong>regret</strong> = cost paid ÷ the
+optimal cost had all reports been known at the start. We report the
+mean ± 95 % confidence interval (1.96·s/√n).</p>
+<h2>4. Quantitative results and analysis</h2>
+<p><strong>Table 1 — E1, 450 random maps (mean ± 95 % CI).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>% optimal</th>
+<th>Cost ÷ optimal</th>
+<th>Worst</th>
+<th>Nodes expanded</th>
+<th>Threat cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A*</strong></td>
+<td><strong>100 %</strong></td>
+<td><strong>1.00 ± 0.00</strong></td>
+<td><strong>1.00</strong></td>
+<td>1888 ± 171</td>
+<td><strong>1.31 ± 0.29</strong></td>
+</tr>
+<tr>
+<td>Dijkstra</td>
+<td>100 %</td>
+<td>1.00 ± 0.00</td>
+<td>1.00</td>
+<td>2062 ± 182</td>
+<td>1.32 ± 0.29</td>
+</tr>
+<tr>
+<td>Weighted A* (w=2)</td>
+<td>76.9 %</td>
+<td>1.01 ± 0.00</td>
+<td>1.20</td>
+<td>1357 ± 243</td>
+<td>1.30 ± 0.29</td>
+</tr>
+<tr>
+<td>BFS (fewest steps)</td>
+<td>0.7 %</td>
+<td>1.48 ± 0.03</td>
+<td>3.05</td>
+<td>2109 ± 185</td>
+<td>6.38 ± 0.64</td>
+</tr>
+<tr>
+<td>Greedy Best-First</td>
+<td>0.0 %</td>
+<td>1.84 ± 0.05</td>
+<td>3.91</td>
+<td>254 ± 29</td>
+<td>8.17 ± 0.78</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Effort vs. route quality" src="../results/figures/fig3_tradeoff.png" style="width:62%" /></p>
+<p><strong>Route quality.</strong> A* matched the optimal cost on every map. The two
+simple baselines were far worse:</p>
+<ul>
+<li><strong>Greedy</strong> found routes that cost 84 % more on average (up to 3.9×) and
+  entered <strong>6.2× as many threat cells</strong>.</li>
+<li><strong>BFS</strong> found routes that cost 48 % more and entered 4.9× as many threat
+  cells, because the shortest route on the map is rarely the cheapest one.</li>
+</ul>
+<p>The hand-built <em>valley ambush</em> scenario shows this clearly. Greedy and BFS
+take the direct road through 10 threat cells (cost 180). A* leaves the road and goes
+around the valley through the open ground to the south (cost 52, 0 threat
+cells).</p>
+<p><strong>Effort.</strong> Greedy is about 7× cheaper to compute than A*, so it is the
+right tool only when compute is the binding constraint and route quality is
+not. A* saved only <strong>8–14 %</strong> of Dijkstra's expansions (0.86 on 20×20, 0.90
+on 40×40, 0.92 on 80×80). Wall-clock time was effectively equal (5.7 vs.
+5.8 ms), because evaluating the heuristic costs about as much as it saves.
+<strong>This was smaller than we expected</strong>, and E4 explains why.</p>
+<p><strong>Table 2 — E4: how informative the heuristic is (100 maps, 40×40).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Map variant</th>
+<th>h(start) ÷ optimal cost</th>
+<th>A* expanded</th>
+<th>Dijkstra expanded</th>
+<th>A* ÷ Dijkstra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>With roads (min cost 1)</td>
+<td>0.46 ± 0.01</td>
+<td>1097 ± 24</td>
+<td>1226 ± 10</td>
+<td>0.89 ± 0.02</td>
+</tr>
+<tr>
+<td>No roads (min cost 2)</td>
+<td>0.87 ± 0.02</td>
+<td>580 ± 64</td>
+<td>1233 ± 9</td>
+<td><strong>0.47 ± 0.05</strong></td>
+</tr>
+</tbody>
+</table>
+<p>To stay admissible, h must assume every remaining step is as cheap as a
+road. Most cells cost 2 or more, so at the start h "sees" only 46 % of the
+true remaining cost, and A* behaves almost like Dijkstra. Remove the roads
+and h sees 87 % of the cost, and A* expands <strong>half</strong> as many nodes as
+Dijkstra. <strong>A*'s advantage depends on the spread of costs on the map, not
+only on its size.</strong></p>
+<p><strong>E2 — heuristic choice.</strong></p>
+<ul>
+<li>On 4-connected maps, every admissible heuristic was optimal on 100 % of
+  maps. The more informative ones expanded fewer nodes: zero 1226,
+  Euclidean 1135, Manhattan 1097.</li>
+<li>On 8-connected maps, octile was optimal on every map and the best
+  admissible heuristic (1080 nodes).</li>
+<li>Manhattan on 8-connected maps is inadmissible. It expanded the fewest
+  nodes (1043) but <strong>lost optimality on 3 % of maps</strong> (worst +0.3 %). In
+  this experiment the loss was small, but it confirms the theory: once the
+  heuristic overestimates, the optimality guarantee is gone.</li>
+</ul>
+<p><strong>Table 3 — E3: dynamic hazards, 200 missions.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Mission success</th>
+<th>Regret (cost ÷ hindsight optimal)</th>
+<th>Replans</th>
+<th>Threat cells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A* + replanning</strong></td>
+<td><strong>100 %</strong></td>
+<td><strong>1.08 ± 0.01</strong></td>
+<td>1.95</td>
+<td><strong>1.43 ± 0.27</strong></td>
+</tr>
+<tr>
+<td>A* (no replanning)</td>
+<td>0 %</td>
+<td>—</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Greedy + replanning</td>
+<td>100 %</td>
+<td>1.91 ± 0.07</td>
+<td>0.36</td>
+<td>7.09 ± 0.72</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Dynamic hazards" src="../results/figures/fig5_replanning.png" style="width:72%" /></p>
+<p>Following the original plan failed every mission. That is by construction,
+because each first report blocks the planned route. It still shows that a
+static plan is brittle. With replanning, A* completed every mission at only
+<strong>8 % above the best cost achievable with perfect foresight</strong>, while
+re-searching roughly twice per mission (2612 nodes in total, about 2.1× a
+single plan). Greedy with replanning also reached the goal, but at 1.91×
+regret. It also rarely needed to replan, because its own route did not
+match the planned route where the hazards were placed (see limitations).</p>
+<p><strong>Did the results meet our expectations?</strong> Mostly.</p>
+<ul>
+<li>As expected, A* was always optimal and dominated the baselines on cost
+  and exposure.</li>
+<li>Replanning worked as expected.</li>
+<li>Contrary to our expectation, A*'s speed advantage over Dijkstra on
+  realistic terrain was small (about 10 %). It appears only when terrain
+  costs are close to the cheapest cost on the map.</li>
+</ul>
+<h2>5. Limitations and tactical implications</h2>
+<p><strong>Limitations and failure cases.</strong></p>
+<ol>
+<li><strong>The route is only as good as the cost map.</strong> A* is optimal <em>with
+   respect to the costs we assign</em>. Threat = 15 is a judgment call, not
+   measured data. A* still entered about 1.3 threat cells per map on
+   average when crossing was cheaper than detouring. If exposure is
+   unacceptable, threat cells must be marked impassable or weighted more
+   heavily.</li>
+<li><strong>Weak heuristic on mixed terrain</strong> (E4). Roads force <code>min_cost</code> = 1, so
+   A* gains little over Dijkstra. Better heuristics (landmark heuristics,
+   or a precomputed coarse map) would help.</li>
+<li><strong>Inadmissible heuristics silently break optimality</strong> (E2). Switching to
+   diagonal movement without switching to the octile heuristic still
+   returns routes that look plausible, but they are not optimal.</li>
+<li><strong>Scalability.</strong> Effort grows with map area (about 4,300 expansions at
+   80×80). A theatre-scale map at 10 m resolution has millions of cells,
+   which calls for hierarchical planning or incremental algorithms such as
+   D* Lite. Full replanning from scratch repeats work.</li>
+<li><strong>Model simplifications.</strong> The world is a static grid between reports,
+   with perfect knowledge of the reported changes and a single agent. There
+   is no time-varying threat (patrol schedules), no uncertainty in the
+   intelligence, and no vehicle constraints such as turning radius or slope.
+   In E3, the hazards were placed on A*'s original route, so Greedy's
+   low replan count reflects that placement rather than its own robustness.</li>
+</ol>
+<p><strong>Tactical implications.</strong></p>
+<ul>
+<li>A planner that minimizes distance (BFS) or heads straight for the
+  objective (Greedy) produces routes that are 1.5–1.8× costlier on average
+  and that cross 5–6× more threat cells. For a unit, that means more time
+  exposed to observation and fire.</li>
+<li>A* finds the cheapest route under the commander's stated priorities in
+  milliseconds, fast enough to <strong>replan every time a report arrives</strong>. In
+  our missions, replanning turned 0 % mission success into 100 % at an 8 %
+  cost premium over perfect foresight.</li>
+<li>The most important input is therefore the <strong>cost model</strong>. Doctrine and
+  intelligence analysis must decide how to weigh exposure against time,
+  because A* will faithfully optimize whatever trade-off it is given.</li>
+</ul>
+<p><strong>Future work:</strong> D* Lite for incremental replanning; costs that change
+over time and with uncertainty (expected risk); multiple objectives, such as
+Pareto-optimal time-versus-exposure routes; and terrain from real elevation
+and land-cover data.</p>
+<h2>Reproducing the results</h2>
+<pre><code>python3 -m unittest discover -s tests      # 31 tests
+python3 experiments.py                     # -&gt; results/summary.md, results/*.csv
+pip install -r requirements.txt &amp;&amp; python3 plot_results.py   # figures
+python3 demo/server.py                     # live demo
+</code></pre>
+<h2>Use of AI tools</h2>
+<p>ChatGPT generated the original graph-based A* prototype (<code>astar_tests.py</code>),
+which the team verified by hand. Claude (Anthropic) helped write the
+grid-based implementation, tests, experiment scripts and demo, and helped
+draft this report. All results were produced by running the code in the
+repository, and the team reviewed the code and analysis.</p></body></html>

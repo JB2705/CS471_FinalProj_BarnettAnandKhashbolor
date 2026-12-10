@@ -1,0 +1,601 @@
+seed,strategy,success,cost,hindsight_cost,regret_ratio,replans,nodes_expanded,threat_cells,failure_reason
+0,A* + replanning,True,149,149,1.0,2,2114,0,
+0,A* (no replanning),False,,149,,0,1155,0,"route blocked at (14, 14)"
+0,Greedy + replanning,True,282,149,1.892617,0,112,3,
+1,A* + replanning,True,183,163,1.122699,2,3220,1,
+1,A* (no replanning),False,,163,,0,1330,0,"route blocked at (13, 15)"
+1,Greedy + replanning,True,286,163,1.754601,0,107,6,
+2,A* + replanning,True,187,163,1.147239,2,2875,1,
+2,A* (no replanning),False,,163,,0,1213,0,"route blocked at (14, 14)"
+2,Greedy + replanning,True,423,163,2.595092,0,287,10,
+3,A* + replanning,True,190,178,1.067416,2,2448,1,
+3,A* (no replanning),False,,178,,0,1162,1,"route blocked at (26, 3)"
+3,Greedy + replanning,True,288,178,1.617978,1,284,1,
+4,A* + replanning,True,166,145,1.144828,2,3001,0,
+4,A* (no replanning),False,,145,,0,1296,0,"route blocked at (9, 21)"
+4,Greedy + replanning,True,270,145,1.862069,0,87,4,
+5,A* + replanning,True,182,154,1.181818,2,2183,0,
+5,A* (no replanning),False,,154,,0,869,0,"route blocked at (21, 7)"
+5,Greedy + replanning,True,303,154,1.967532,0,113,8,
+6,A* + replanning,True,208,208,1.0,2,3556,4,
+6,A* (no replanning),False,,208,,0,1348,0,"route blocked at (14, 15)"
+6,Greedy + replanning,True,240,208,1.153846,0,84,6,
+7,A* + replanning,True,179,169,1.059172,2,2720,1,
+7,A* (no replanning),False,,169,,0,1254,0,"route blocked at (18, 10)"
+7,Greedy + replanning,True,361,169,2.136095,0,83,13,
+8,A* + replanning,True,235,231,1.017316,2,3772,6,
+8,A* (no replanning),False,,231,,0,1355,0,"route blocked at (3, 25)"
+8,Greedy + replanning,True,414,231,1.792208,0,110,14,
+9,A* + replanning,True,167,145,1.151724,2,2231,0,
+9,A* (no replanning),False,,145,,0,1218,0,"route blocked at (25, 3)"
+9,Greedy + replanning,True,263,145,1.813793,0,77,6,
+10,A* + replanning,True,174,170,1.023529,2,2818,0,
+10,A* (no replanning),False,,170,,0,1252,0,"route blocked at (12, 15)"
+10,Greedy + replanning,True,287,170,1.688235,0,92,6,
+11,A* + replanning,True,186,161,1.15528,2,2204,3,
+11,A* (no replanning),False,,161,,0,1062,0,"route blocked at (21, 7)"
+11,Greedy + replanning,True,356,161,2.21118,1,251,7,
+12,A* + replanning,True,203,157,1.292994,2,3144,0,
+12,A* (no replanning),False,,157,,0,1263,0,"route blocked at (12, 15)"
+12,Greedy + replanning,True,253,157,1.611465,0,89,4,
+13,A* + replanning,True,199,191,1.041885,2,3121,1,
+13,A* (no replanning),False,,191,,0,1313,1,"route blocked at (22, 5)"
+13,Greedy + replanning,True,301,191,1.575916,1,357,3,
+14,A* + replanning,True,211,199,1.060302,2,2364,2,
+14,A* (no replanning),False,,199,,0,1169,2,"route blocked at (20, 7)"
+14,Greedy + replanning,True,428,199,2.150754,0,187,10,
+15,A* + replanning,True,209,184,1.13587,2,3034,3,
+15,A* (no replanning),False,,184,,0,1327,0,"route blocked at (12, 15)"
+15,Greedy + replanning,True,272,184,1.478261,0,113,2,
+16,A* + replanning,True,218,200,1.09,2,2708,3,
+16,A* (no replanning),False,,200,,0,1241,3,"route blocked at (10, 17)"
+16,Greedy + replanning,True,509,200,2.545,0,153,18,
+17,A* + replanning,True,176,173,1.017341,2,2300,0,
+17,A* (no replanning),False,,173,,0,1307,0,"route blocked at (29, 0)"
+17,Greedy + replanning,True,285,173,1.647399,0,101,7,
+18,A* + replanning,True,184,176,1.045455,2,2333,2,
+18,A* (no replanning),False,,176,,0,1262,2,"route blocked at (16, 11)"
+18,Greedy + replanning,True,304,176,1.727273,0,99,7,
+19,A* + replanning,True,212,208,1.019231,2,2554,5,
+19,A* (no replanning),False,,208,,0,1166,2,"route blocked at (21, 9)"
+19,Greedy + replanning,True,299,208,1.4375,1,175,7,
+20,A* + replanning,True,180,171,1.052632,2,2424,0,
+20,A* (no replanning),False,,171,,0,1164,0,"route blocked at (8, 21)"
+20,Greedy + replanning,True,481,171,2.812865,0,360,15,
+21,A* + replanning,True,162,156,1.038462,2,1478,0,
+21,A* (no replanning),False,,156,,0,981,0,"route blocked at (26, 4)"
+21,Greedy + replanning,True,244,156,1.564103,2,212,5,
+22,A* + replanning,True,244,232,1.051724,1,2615,5,
+22,A* (no replanning),False,,232,,0,1320,5,"route blocked at (12, 13)"
+22,Greedy + replanning,True,376,232,1.62069,0,91,13,
+23,A* + replanning,True,171,166,1.03012,2,2228,1,
+23,A* (no replanning),False,,166,,0,1215,0,"route blocked at (24, 5)"
+23,Greedy + replanning,True,471,166,2.837349,2,520,17,
+24,A* + replanning,True,153,146,1.047945,2,2348,0,
+24,A* (no replanning),False,,146,,0,1164,0,"route blocked at (15, 14)"
+24,Greedy + replanning,True,511,146,3.5,0,135,16,
+25,A* + replanning,True,158,142,1.112676,2,2690,0,
+25,A* (no replanning),False,,142,,0,1279,0,"route blocked at (11, 17)"
+25,Greedy + replanning,True,338,142,2.380282,0,97,10,
+26,A* + replanning,True,233,174,1.33908,2,2917,5,
+26,A* (no replanning),False,,174,,0,1324,0,"route blocked at (2, 27)"
+26,Greedy + replanning,True,363,174,2.086207,0,139,6,
+27,A* + replanning,True,179,175,1.022857,2,2976,0,
+27,A* (no replanning),False,,175,,0,1336,0,"route blocked at (13, 14)"
+27,Greedy + replanning,True,321,175,1.834286,0,85,11,
+28,A* + replanning,True,187,172,1.087209,2,2957,0,
+28,A* (no replanning),False,,172,,0,1222,0,"route blocked at (14, 14)"
+28,Greedy + replanning,True,228,172,1.325581,0,83,1,
+29,A* + replanning,True,175,164,1.067073,2,2392,0,
+29,A* (no replanning),False,,164,,0,1183,0,"route blocked at (22, 5)"
+29,Greedy + replanning,True,217,164,1.323171,0,107,0,
+30,A* + replanning,True,168,152,1.105263,2,2381,2,
+30,A* (no replanning),False,,152,,0,1228,0,"route blocked at (14, 15)"
+30,Greedy + replanning,True,260,152,1.710526,0,85,5,
+31,A* + replanning,True,184,166,1.108434,2,2486,0,
+31,A* (no replanning),False,,166,,0,1116,0,"route blocked at (6, 21)"
+31,Greedy + replanning,True,305,166,1.837349,0,91,6,
+32,A* + replanning,True,172,164,1.04878,2,2434,0,
+32,A* (no replanning),False,,164,,0,1312,0,"route blocked at (17, 12)"
+32,Greedy + replanning,True,189,164,1.152439,0,81,0,
+33,A* + replanning,True,218,197,1.106599,2,2887,4,
+33,A* (no replanning),False,,197,,0,1287,0,"route blocked at (25, 5)"
+33,Greedy + replanning,True,590,197,2.994924,1,243,23,
+34,A* + replanning,True,187,183,1.021858,2,2418,0,
+34,A* (no replanning),False,,183,,0,1190,0,"route blocked at (22, 6)"
+34,Greedy + replanning,True,280,183,1.530055,1,148,5,
+35,A* + replanning,True,205,194,1.056701,2,3287,3,
+35,A* (no replanning),False,,194,,0,1348,0,"route blocked at (24, 4)"
+35,Greedy + replanning,True,306,194,1.57732,0,129,8,
+36,A* + replanning,True,179,167,1.071856,2,3052,0,
+36,A* (no replanning),False,,167,,0,1284,0,"route blocked at (12, 16)"
+36,Greedy + replanning,True,381,167,2.281437,1,300,8,
+37,A* + replanning,True,176,159,1.106918,2,2432,2,
+37,A* (no replanning),False,,159,,0,1288,0,"route blocked at (23, 4)"
+37,Greedy + replanning,True,247,159,1.553459,1,140,5,
+38,A* + replanning,True,160,150,1.066667,2,2374,2,
+38,A* (no replanning),False,,150,,0,1235,0,"route blocked at (17, 11)"
+38,Greedy + replanning,True,323,150,2.153333,0,98,10,
+39,A* + replanning,True,189,153,1.235294,2,2748,2,
+39,A* (no replanning),False,,153,,0,1242,0,"route blocked at (3, 23)"
+39,Greedy + replanning,True,332,153,2.169935,0,112,7,
+40,A* + replanning,True,181,174,1.04023,2,3336,0,
+40,A* (no replanning),False,,174,,0,1342,0,"route blocked at (8, 20)"
+40,Greedy + replanning,True,320,174,1.83908,0,126,6,
+41,A* + replanning,True,167,163,1.02454,2,2652,1,
+41,A* (no replanning),False,,163,,0,1286,0,"route blocked at (15, 12)"
+41,Greedy + replanning,True,285,163,1.748466,1,158,6,
+42,A* + replanning,True,165,155,1.064516,2,2125,0,
+42,A* (no replanning),False,,155,,0,964,0,"route blocked at (7, 21)"
+42,Greedy + replanning,True,303,155,1.954839,0,125,6,
+43,A* + replanning,True,183,167,1.095808,2,3075,0,
+43,A* (no replanning),False,,167,,0,1329,0,"route blocked at (16, 13)"
+43,Greedy + replanning,True,268,167,1.60479,0,110,4,
+44,A* + replanning,True,209,197,1.060914,1,2594,3,
+44,A* (no replanning),False,,197,,0,1346,0,"route blocked at (7, 21)"
+44,Greedy + replanning,True,319,197,1.619289,0,89,6,
+45,A* + replanning,True,157,152,1.032895,2,2575,1,
+45,A* (no replanning),False,,152,,0,1254,0,"route blocked at (19, 9)"
+45,Greedy + replanning,True,500,152,3.289474,1,299,20,
+46,A* + replanning,True,173,161,1.074534,2,2089,0,
+46,A* (no replanning),False,,161,,0,947,0,"route blocked at (14, 14)"
+46,Greedy + replanning,True,355,161,2.204969,0,148,12,
+47,A* + replanning,True,159,155,1.025806,2,2384,0,
+47,A* (no replanning),False,,155,,0,1256,0,"route blocked at (12, 16)"
+47,Greedy + replanning,True,314,155,2.025806,0,86,8,
+48,A* + replanning,True,258,248,1.040323,2,3465,12,
+48,A* (no replanning),False,,248,,0,1358,2,"route blocked at (20, 8)"
+48,Greedy + replanning,True,478,248,1.927419,0,104,21,
+49,A* + replanning,True,188,185,1.016216,2,1905,3,
+49,A* (no replanning),False,,185,,0,922,2,"route blocked at (18, 11)"
+49,Greedy + replanning,True,236,185,1.275676,1,127,4,
+50,A* + replanning,True,209,180,1.161111,2,3401,0,
+50,A* (no replanning),False,,180,,0,1352,0,"route blocked at (0, 25)"
+50,Greedy + replanning,True,354,180,1.966667,0,270,0,
+51,A* + replanning,True,208,194,1.072165,2,3371,3,
+51,A* (no replanning),False,,194,,0,1337,0,"route blocked at (19, 9)"
+51,Greedy + replanning,True,283,194,1.458763,0,101,7,
+52,A* + replanning,True,177,144,1.229167,2,2287,0,
+52,A* (no replanning),False,,144,,0,1064,0,"route blocked at (10, 21)"
+52,Greedy + replanning,True,430,144,2.986111,0,191,11,
+53,A* + replanning,True,163,155,1.051613,2,2507,0,
+53,A* (no replanning),False,,155,,0,1263,0,"route blocked at (19, 10)"
+53,Greedy + replanning,True,287,155,1.851613,0,131,0,
+54,A* + replanning,True,154,141,1.092199,2,2846,0,
+54,A* (no replanning),False,,141,,0,1259,0,"route blocked at (5, 22)"
+54,Greedy + replanning,True,356,141,2.524823,0,228,6,
+55,A* + replanning,True,170,161,1.055901,2,1968,0,
+55,A* (no replanning),False,,161,,0,1123,0,"route blocked at (30, 3)"
+55,Greedy + replanning,True,222,161,1.378882,1,179,0,
+56,A* + replanning,True,176,160,1.1,2,2583,0,
+56,A* (no replanning),False,,160,,0,1286,0,"route blocked at (19, 9)"
+56,Greedy + replanning,True,364,160,2.275,0,100,13,
+57,A* + replanning,True,176,160,1.1,2,2713,2,
+57,A* (no replanning),False,,160,,0,1256,0,"route blocked at (14, 13)"
+57,Greedy + replanning,True,264,160,1.65,0,100,4,
+58,A* + replanning,True,176,173,1.017341,2,2753,0,
+58,A* (no replanning),False,,173,,0,1290,0,"route blocked at (10, 18)"
+58,Greedy + replanning,True,223,173,1.289017,0,126,0,
+59,A* + replanning,True,170,168,1.011905,2,2423,2,
+59,A* (no replanning),False,,168,,0,1286,0,"route blocked at (21, 7)"
+59,Greedy + replanning,True,446,168,2.654762,1,228,14,
+60,A* + replanning,True,155,151,1.02649,2,2266,0,
+60,A* (no replanning),False,,151,,0,1216,0,"route blocked at (26, 0)"
+60,Greedy + replanning,True,310,151,2.05298,2,284,7,
+61,A* + replanning,True,198,190,1.042105,2,2558,1,
+61,A* (no replanning),False,,190,,0,1329,1,"route blocked at (6, 20)"
+61,Greedy + replanning,True,322,190,1.694737,0,114,8,
+62,A* + replanning,True,166,158,1.050633,2,2232,0,
+62,A* (no replanning),False,,158,,0,1233,0,"route blocked at (6, 21)"
+62,Greedy + replanning,True,359,158,2.272152,0,125,8,
+63,A* + replanning,True,170,165,1.030303,2,2618,0,
+63,A* (no replanning),False,,165,,0,1297,0,"route blocked at (26, 1)"
+63,Greedy + replanning,True,335,165,2.030303,0,112,8,
+64,A* + replanning,True,196,188,1.042553,2,2939,0,
+64,A* (no replanning),False,,188,,0,1215,0,"route blocked at (17, 13)"
+64,Greedy + replanning,True,264,188,1.404255,0,113,4,
+65,A* + replanning,True,205,192,1.067708,2,3429,2,
+65,A* (no replanning),False,,192,,0,1321,0,"route blocked at (17, 12)"
+65,Greedy + replanning,True,252,192,1.3125,0,100,0,
+66,A* + replanning,True,170,157,1.082803,2,2227,0,
+66,A* (no replanning),False,,157,,0,1132,0,"route blocked at (21, 9)"
+66,Greedy + replanning,True,265,157,1.687898,1,134,5,
+67,A* + replanning,True,164,152,1.078947,2,2333,0,
+67,A* (no replanning),False,,152,,0,1276,0,"route blocked at (22, 6)"
+67,Greedy + replanning,True,252,152,1.657895,1,135,4,
+68,A* + replanning,True,189,171,1.105263,2,2601,2,
+68,A* (no replanning),False,,171,,0,1125,0,"route blocked at (18, 10)"
+68,Greedy + replanning,True,304,171,1.777778,0,96,5,
+69,A* + replanning,True,181,156,1.160256,2,2374,0,
+69,A* (no replanning),False,,156,,0,1205,0,"route blocked at (24, 3)"
+69,Greedy + replanning,True,285,156,1.826923,2,330,7,
+70,A* + replanning,True,232,165,1.406061,2,2932,5,
+70,A* (no replanning),False,,165,,0,1283,0,"route blocked at (20, 8)"
+70,Greedy + replanning,True,331,165,2.006061,0,138,4,
+71,A* + replanning,True,168,164,1.02439,2,2515,1,
+71,A* (no replanning),False,,164,,0,1279,1,"route blocked at (21, 7)"
+71,Greedy + replanning,True,309,164,1.884146,2,200,8,
+72,A* + replanning,True,170,138,1.231884,2,2418,0,
+72,A* (no replanning),False,,138,,0,1029,0,"route blocked at (12, 16)"
+72,Greedy + replanning,True,332,138,2.405797,1,214,10,
+73,A* + replanning,True,175,163,1.07362,2,3179,0,
+73,A* (no replanning),False,,163,,0,1310,0,"route blocked at (14, 15)"
+73,Greedy + replanning,True,430,163,2.638037,1,260,13,
+74,A* + replanning,True,232,232,1.0,2,3396,3,
+74,A* (no replanning),False,,232,,0,1352,0,"route blocked at (13, 19)"
+74,Greedy + replanning,True,376,232,1.62069,0,123,9,
+75,A* + replanning,True,158,150,1.053333,2,2200,0,
+75,A* (no replanning),False,,150,,0,1196,0,"route blocked at (21, 8)"
+75,Greedy + replanning,True,476,150,3.173333,0,314,12,
+76,A* + replanning,True,156,153,1.019608,2,2592,0,
+76,A* (no replanning),False,,153,,0,1255,0,"route blocked at (5, 21)"
+76,Greedy + replanning,True,327,153,2.137255,0,97,11,
+77,A* + replanning,True,170,157,1.082803,2,2380,0,
+77,A* (no replanning),False,,157,,0,1118,0,"route blocked at (22, 9)"
+77,Greedy + replanning,True,288,157,1.834395,0,187,1,
+78,A* + replanning,True,185,151,1.225166,2,3029,1,
+78,A* (no replanning),False,,151,,0,1308,0,"route blocked at (17, 10)"
+78,Greedy + replanning,True,345,151,2.284768,1,226,6,
+79,A* + replanning,True,205,189,1.084656,2,3234,3,
+79,A* (no replanning),False,,189,,0,1248,0,"route blocked at (3, 21)"
+79,Greedy + replanning,True,383,189,2.026455,0,152,9,
+80,A* + replanning,True,154,147,1.047619,2,2058,0,
+80,A* (no replanning),False,,147,,0,954,0,"route blocked at (21, 10)"
+80,Greedy + replanning,True,180,147,1.22449,0,81,0,
+81,A* + replanning,True,163,153,1.065359,2,2635,0,
+81,A* (no replanning),False,,153,,0,1206,0,"route blocked at (19, 9)"
+81,Greedy + replanning,True,225,153,1.470588,0,111,0,
+82,A* + replanning,True,197,195,1.010256,2,1981,2,
+82,A* (no replanning),False,,195,,0,945,0,"route blocked at (14, 14)"
+82,Greedy + replanning,True,264,195,1.353846,1,216,2,
+83,A* + replanning,True,216,191,1.13089,2,3336,4,
+83,A* (no replanning),False,,191,,0,1286,0,"route blocked at (14, 15)"
+83,Greedy + replanning,True,396,191,2.073298,0,109,14,
+84,A* + replanning,True,189,177,1.067797,2,3024,4,
+84,A* (no replanning),False,,177,,0,1329,0,"route blocked at (18, 9)"
+84,Greedy + replanning,True,222,177,1.254237,1,152,3,
+85,A* + replanning,True,145,145,1.0,2,2113,0,
+85,A* (no replanning),False,,145,,0,1096,0,"route blocked at (5, 22)"
+85,Greedy + replanning,True,341,145,2.351724,0,87,12,
+86,A* + replanning,True,190,186,1.021505,2,3096,4,
+86,A* (no replanning),False,,186,,0,1348,0,"route blocked at (20, 8)"
+86,Greedy + replanning,True,468,186,2.516129,1,210,15,
+87,A* + replanning,True,223,219,1.018265,2,2966,4,
+87,A* (no replanning),False,,219,,0,1315,0,"route blocked at (11, 19)"
+87,Greedy + replanning,True,389,219,1.776256,0,274,7,
+88,A* + replanning,True,160,148,1.081081,2,2066,0,
+88,A* (no replanning),False,,148,,0,1033,0,"route blocked at (16, 13)"
+88,Greedy + replanning,True,273,148,1.844595,0,139,1,
+89,A* + replanning,True,160,158,1.012658,2,2127,1,
+89,A* (no replanning),False,,158,,0,1034,0,"route blocked at (23, 5)"
+89,Greedy + replanning,True,226,158,1.43038,0,99,0,
+90,A* + replanning,True,192,173,1.109827,2,2867,3,
+90,A* (no replanning),False,,173,,0,1306,0,"route blocked at (19, 9)"
+90,Greedy + replanning,True,203,173,1.17341,0,92,0,
+91,A* + replanning,True,162,159,1.018868,2,2342,0,
+91,A* (no replanning),False,,159,,0,1161,0,"route blocked at (21, 7)"
+91,Greedy + replanning,True,256,159,1.610063,1,141,5,
+92,A* + replanning,True,222,198,1.121212,2,3579,3,
+92,A* (no replanning),False,,198,,0,1346,0,"route blocked at (16, 12)"
+92,Greedy + replanning,True,332,198,1.676768,2,327,7,
+93,A* + replanning,True,196,178,1.101124,2,2205,0,
+93,A* (no replanning),False,,178,,0,966,0,"route blocked at (23, 4)"
+93,Greedy + replanning,True,349,178,1.960674,1,273,11,
+94,A* + replanning,True,160,156,1.025641,2,2376,0,
+94,A* (no replanning),False,,156,,0,1227,0,"route blocked at (21, 7)"
+94,Greedy + replanning,True,287,156,1.839744,1,179,7,
+95,A* + replanning,True,153,142,1.077465,1,2077,0,
+95,A* (no replanning),False,,142,,0,1259,0,"route blocked at (8, 19)"
+95,Greedy + replanning,True,444,142,3.126761,0,128,16,
+96,A* + replanning,True,178,166,1.072289,2,2091,1,
+96,A* (no replanning),False,,166,,0,1104,1,"route blocked at (18, 11)"
+96,Greedy + replanning,True,477,166,2.873494,2,500,16,
+97,A* + replanning,True,191,186,1.026882,2,2862,2,
+97,A* (no replanning),False,,186,,0,1268,2,"route blocked at (14, 15)"
+97,Greedy + replanning,True,345,186,1.854839,0,95,10,
+98,A* + replanning,True,185,162,1.141975,2,2056,3,
+98,A* (no replanning),False,,162,,0,983,0,"route blocked at (5, 22)"
+98,Greedy + replanning,True,329,162,2.030864,1,164,9,
+99,A* + replanning,True,215,194,1.108247,2,3200,3,
+99,A* (no replanning),False,,194,,0,1195,0,"route blocked at (8, 20)"
+99,Greedy + replanning,True,250,194,1.28866,1,287,2,
+100,A* + replanning,True,164,156,1.051282,2,2665,2,
+100,A* (no replanning),False,,156,,0,1295,0,"route blocked at (23, 7)"
+100,Greedy + replanning,True,213,156,1.365385,1,164,0,
+101,A* + replanning,True,172,168,1.02381,2,2412,1,
+101,A* (no replanning),False,,168,,0,1125,0,"route blocked at (15, 14)"
+101,Greedy + replanning,True,279,168,1.660714,0,106,4,
+102,A* + replanning,True,180,159,1.132075,2,2242,0,
+102,A* (no replanning),False,,159,,0,1232,0,"route blocked at (13, 16)"
+102,Greedy + replanning,True,175,159,1.100629,0,83,0,
+103,A* + replanning,True,188,167,1.125749,2,2270,4,
+103,A* (no replanning),False,,167,,0,1314,0,"route blocked at (27, 2)"
+103,Greedy + replanning,True,213,167,1.275449,1,149,1,
+104,A* + replanning,True,177,166,1.066265,2,2442,7,
+104,A* (no replanning),False,,166,,0,1268,0,"route blocked at (17, 8)"
+104,Greedy + replanning,True,273,166,1.644578,0,154,0,
+105,A* + replanning,True,191,187,1.02139,2,2594,0,
+105,A* (no replanning),False,,187,,0,1233,0,"route blocked at (8, 21)"
+105,Greedy + replanning,True,365,187,1.951872,2,335,9,
+106,A* + replanning,True,165,159,1.037736,2,2230,0,
+106,A* (no replanning),False,,159,,0,1114,0,"route blocked at (14, 14)"
+106,Greedy + replanning,True,275,159,1.72956,0,109,6,
+107,A* + replanning,True,189,184,1.027174,2,2718,2,
+107,A* (no replanning),False,,184,,0,1209,0,"route blocked at (10, 18)"
+107,Greedy + replanning,True,270,184,1.467391,0,119,4,
+108,A* + replanning,True,217,201,1.079602,2,3321,3,
+108,A* (no replanning),False,,201,,0,1290,0,"route blocked at (23, 10)"
+108,Greedy + replanning,True,310,201,1.542289,0,147,5,
+109,A* + replanning,True,169,159,1.062893,2,2559,1,
+109,A* (no replanning),False,,159,,0,1292,0,"route blocked at (18, 13)"
+109,Greedy + replanning,True,340,159,2.138365,0,230,0,
+110,A* + replanning,True,175,173,1.011561,2,3131,0,
+110,A* (no replanning),False,,173,,0,1334,0,"route blocked at (18, 9)"
+110,Greedy + replanning,True,332,173,1.919075,0,126,9,
+111,A* + replanning,True,155,151,1.02649,2,2115,0,
+111,A* (no replanning),False,,151,,0,1162,0,"route blocked at (15, 14)"
+111,Greedy + replanning,True,222,151,1.470199,0,94,0,
+112,A* + replanning,True,161,155,1.03871,1,2487,0,
+112,A* (no replanning),False,,155,,0,1302,0,"route blocked at (5, 21)"
+112,Greedy + replanning,True,311,155,2.006452,0,107,9,
+113,A* + replanning,True,166,156,1.064103,2,1657,1,
+113,A* (no replanning),False,,156,,0,810,0,"route blocked at (24, 6)"
+113,Greedy + replanning,True,235,156,1.50641,2,219,5,
+114,A* + replanning,True,175,148,1.182432,2,2171,1,
+114,A* (no replanning),False,,148,,0,1115,0,"route blocked at (17, 11)"
+114,Greedy + replanning,True,171,148,1.155405,0,87,0,
+115,A* + replanning,True,172,160,1.075,2,2576,0,
+115,A* (no replanning),False,,160,,0,1258,0,"route blocked at (12, 16)"
+115,Greedy + replanning,True,338,160,2.1125,0,161,3,
+116,A* + replanning,True,180,168,1.071429,2,2258,1,
+116,A* (no replanning),False,,168,,0,1121,0,"route blocked at (23, 1)"
+116,Greedy + replanning,True,244,168,1.452381,0,88,3,
+117,A* + replanning,True,168,160,1.05,2,2350,0,
+117,A* (no replanning),False,,160,,0,1068,0,"route blocked at (11, 16)"
+117,Greedy + replanning,True,252,160,1.575,2,188,5,
+118,A* + replanning,True,165,159,1.037736,2,2600,0,
+118,A* (no replanning),False,,159,,0,1233,0,"route blocked at (17, 12)"
+118,Greedy + replanning,True,249,159,1.566038,0,104,4,
+119,A* + replanning,True,173,147,1.176871,2,2436,4,
+119,A* (no replanning),False,,147,,0,1185,0,"route blocked at (15, 12)"
+119,Greedy + replanning,True,303,147,2.061224,0,83,9,
+120,A* + replanning,True,160,156,1.025641,2,2390,0,
+120,A* (no replanning),False,,156,,0,1076,0,"route blocked at (15, 11)"
+120,Greedy + replanning,True,250,156,1.602564,0,185,4,
+121,A* + replanning,True,172,168,1.02381,1,2443,0,
+121,A* (no replanning),False,,168,,0,1287,0,"route blocked at (9, 19)"
+121,Greedy + replanning,True,420,168,2.5,0,88,15,
+122,A* + replanning,True,165,149,1.107383,2,2323,0,
+122,A* (no replanning),False,,149,,0,1116,0,"route blocked at (23, 5)"
+122,Greedy + replanning,True,536,149,3.597315,0,195,18,
+123,A* + replanning,True,196,162,1.209877,2,2395,5,
+123,A* (no replanning),False,,162,,0,1273,0,"route blocked at (22, 4)"
+123,Greedy + replanning,True,330,162,2.037037,2,216,11,
+124,A* + replanning,True,165,165,1.0,2,2675,0,
+124,A* (no replanning),False,,165,,0,1160,0,"route blocked at (22, 7)"
+124,Greedy + replanning,True,210,165,1.272727,0,132,0,
+125,A* + replanning,True,172,167,1.02994,2,2040,0,
+125,A* (no replanning),False,,167,,0,1012,0,"route blocked at (15, 13)"
+125,Greedy + replanning,True,545,167,3.263473,0,304,19,
+126,A* + replanning,True,161,153,1.052288,2,2400,0,
+126,A* (no replanning),False,,153,,0,1177,0,"route blocked at (8, 20)"
+126,Greedy + replanning,True,293,153,1.915033,0,128,4,
+127,A* + replanning,True,184,170,1.082353,2,2945,0,
+127,A* (no replanning),False,,170,,0,1229,0,"route blocked at (13, 15)"
+127,Greedy + replanning,True,286,170,1.682353,0,110,6,
+128,A* + replanning,True,202,194,1.041237,2,2524,3,
+128,A* (no replanning),False,,194,,0,1224,3,"route blocked at (14, 15)"
+128,Greedy + replanning,True,478,194,2.463918,0,208,12,
+129,A* + replanning,True,208,188,1.106383,2,3366,3,
+129,A* (no replanning),False,,188,,0,1334,0,"route blocked at (17, 11)"
+129,Greedy + replanning,True,497,188,2.643617,0,250,17,
+130,A* + replanning,True,208,163,1.276074,2,2266,3,
+130,A* (no replanning),False,,163,,0,970,0,"route blocked at (16, 11)"
+130,Greedy + replanning,True,359,163,2.202454,0,132,10,
+131,A* + replanning,True,168,153,1.098039,2,2350,0,
+131,A* (no replanning),False,,153,,0,1092,0,"route blocked at (25, 3)"
+131,Greedy + replanning,True,218,153,1.424837,0,85,2,
+132,A* + replanning,True,151,147,1.027211,2,2560,0,
+132,A* (no replanning),False,,147,,0,1309,0,"route blocked at (11, 19)"
+132,Greedy + replanning,True,205,147,1.394558,0,126,0,
+133,A* + replanning,True,168,160,1.05,2,2529,1,
+133,A* (no replanning),False,,160,,0,1266,0,"route blocked at (19, 9)"
+133,Greedy + replanning,True,328,160,2.05,1,144,11,
+134,A* + replanning,True,176,159,1.106918,2,2184,0,
+134,A* (no replanning),False,,159,,0,1123,0,"route blocked at (18, 11)"
+134,Greedy + replanning,True,335,159,2.106918,0,205,7,
+135,A* + replanning,True,180,151,1.192053,2,3413,0,
+135,A* (no replanning),False,,151,,0,1301,0,"route blocked at (8, 18)"
+135,Greedy + replanning,True,244,151,1.615894,1,157,2,
+136,A* + replanning,True,226,192,1.177083,2,3689,6,
+136,A* (no replanning),False,,192,,0,1346,0,"route blocked at (7, 17)"
+136,Greedy + replanning,True,432,192,2.25,0,166,13,
+137,A* + replanning,True,181,173,1.046243,2,2856,1,
+137,A* (no replanning),False,,173,,0,1315,0,"route blocked at (14, 14)"
+137,Greedy + replanning,True,493,173,2.849711,0,109,21,
+138,A* + replanning,True,167,163,1.02454,2,2058,0,
+138,A* (no replanning),False,,163,,0,1139,0,"route blocked at (23, 7)"
+138,Greedy + replanning,True,381,163,2.337423,1,189,14,
+139,A* + replanning,True,154,152,1.013158,2,2641,0,
+139,A* (no replanning),False,,152,,0,1300,0,"route blocked at (5, 22)"
+139,Greedy + replanning,True,308,152,2.026316,0,113,6,
+140,A* + replanning,True,154,150,1.026667,2,1549,1,
+140,A* (no replanning),False,,150,,0,734,0,"route blocked at (22, 6)"
+140,Greedy + replanning,True,239,150,1.593333,1,306,0,
+141,A* + replanning,True,164,156,1.051282,2,2272,0,
+141,A* (no replanning),False,,156,,0,1209,0,"route blocked at (22, 7)"
+141,Greedy + replanning,True,229,156,1.467949,0,99,0,
+142,A* + replanning,True,168,164,1.02439,1,2090,1,
+142,A* (no replanning),False,,164,,0,1254,0,"route blocked at (24, 7)"
+142,Greedy + replanning,True,286,164,1.743902,2,180,8,
+143,A* + replanning,True,149,145,1.027586,2,2151,1,
+143,A* (no replanning),False,,145,,0,1054,0,"route blocked at (2, 25)"
+143,Greedy + replanning,True,251,145,1.731034,0,164,2,
+144,A* + replanning,True,172,153,1.124183,2,2821,0,
+144,A* (no replanning),False,,153,,0,1264,0,"route blocked at (17, 11)"
+144,Greedy + replanning,True,205,153,1.339869,0,79,1,
+145,A* + replanning,True,183,183,1.0,1,2123,0,
+145,A* (no replanning),False,,183,,0,1150,0,"route blocked at (24, 5)"
+145,Greedy + replanning,True,208,183,1.136612,0,90,0,
+146,A* + replanning,True,190,162,1.17284,2,2124,0,
+146,A* (no replanning),False,,162,,0,1222,0,"route blocked at (6, 22)"
+146,Greedy + replanning,True,364,162,2.246914,0,137,9,
+147,A* + replanning,True,213,193,1.103627,2,2856,3,
+147,A* (no replanning),False,,193,,0,1171,1,"route blocked at (23, 5)"
+147,Greedy + replanning,True,328,193,1.699482,1,230,7,
+148,A* + replanning,True,243,222,1.094595,2,3657,5,
+148,A* (no replanning),False,,222,,0,1356,0,"route blocked at (15, 13)"
+148,Greedy + replanning,True,249,222,1.121622,0,87,5,
+149,A* + replanning,True,159,143,1.111888,2,2564,0,
+149,A* (no replanning),False,,143,,0,1242,0,"route blocked at (15, 12)"
+149,Greedy + replanning,True,331,143,2.314685,0,112,6,
+150,A* + replanning,True,178,176,1.011364,2,2598,0,
+150,A* (no replanning),False,,176,,0,1156,0,"route blocked at (10, 17)"
+150,Greedy + replanning,True,287,176,1.630682,1,157,5,
+151,A* + replanning,True,234,226,1.035398,2,3837,4,
+151,A* (no replanning),False,,226,,0,1360,0,"route blocked at (10, 15)"
+151,Greedy + replanning,True,345,226,1.526549,0,211,6,
+152,A* + replanning,True,147,147,1.0,2,1926,0,
+152,A* (no replanning),False,,147,,0,1145,0,"route blocked at (19, 10)"
+152,Greedy + replanning,True,253,147,1.721088,1,115,6,
+153,A* + replanning,True,154,154,1.0,2,2218,0,
+153,A* (no replanning),False,,154,,0,1034,0,"route blocked at (10, 15)"
+153,Greedy + replanning,True,330,154,2.142857,0,106,8,
+154,A* + replanning,True,181,174,1.04023,2,2815,0,
+154,A* (no replanning),False,,174,,0,1332,0,"route blocked at (4, 22)"
+154,Greedy + replanning,True,320,174,1.83908,0,115,7,
+155,A* + replanning,True,183,158,1.158228,2,2824,1,
+155,A* (no replanning),False,,158,,0,1325,0,"route blocked at (23, 6)"
+155,Greedy + replanning,True,354,158,2.240506,0,157,11,
+156,A* + replanning,True,197,170,1.158824,2,2207,6,
+156,A* (no replanning),False,,170,,0,1250,0,"route blocked at (4, 19)"
+156,Greedy + replanning,True,303,170,1.782353,0,118,5,
+157,A* + replanning,True,173,157,1.101911,2,2049,7,
+157,A* (no replanning),False,,157,,0,1220,0,"route blocked at (18, 12)"
+157,Greedy + replanning,True,480,157,3.057325,1,185,17,
+158,A* + replanning,True,193,162,1.191358,2,2866,0,
+158,A* (no replanning),False,,162,,0,1299,0,"route blocked at (8, 17)"
+158,Greedy + replanning,True,207,162,1.277778,0,82,4,
+159,A* + replanning,True,153,148,1.033784,2,2707,0,
+159,A* (no replanning),False,,148,,0,1279,0,"route blocked at (8, 19)"
+159,Greedy + replanning,True,309,148,2.087838,0,103,4,
+160,A* + replanning,True,214,175,1.222857,2,2598,3,
+160,A* (no replanning),False,,175,,0,1265,0,"route blocked at (23, 6)"
+160,Greedy + replanning,True,330,175,1.885714,0,145,7,
+161,A* + replanning,True,229,198,1.156566,2,3735,3,
+161,A* (no replanning),False,,198,,0,1356,0,"route blocked at (19, 10)"
+161,Greedy + replanning,True,311,198,1.570707,0,92,8,
+162,A* + replanning,True,168,151,1.112583,2,2760,0,
+162,A* (no replanning),False,,151,,0,1130,0,"route blocked at (15, 12)"
+162,Greedy + replanning,True,295,151,1.953642,0,133,5,
+163,A* + replanning,True,178,163,1.092025,2,3323,0,
+163,A* (no replanning),False,,163,,0,1326,0,"route blocked at (17, 11)"
+163,Greedy + replanning,True,258,163,1.582822,0,86,5,
+164,A* + replanning,True,145,145,1.0,1,2174,0,
+164,A* (no replanning),False,,145,,0,1221,0,"route blocked at (14, 14)"
+164,Greedy + replanning,True,282,145,1.944828,0,133,6,
+165,A* + replanning,True,196,172,1.139535,2,2877,4,
+165,A* (no replanning),False,,172,,0,1314,0,"route blocked at (19, 7)"
+165,Greedy + replanning,True,215,172,1.25,0,88,0,
+166,A* + replanning,True,146,146,1.0,2,1755,0,
+166,A* (no replanning),False,,146,,0,960,0,"route blocked at (20, 9)"
+166,Greedy + replanning,True,299,146,2.047945,1,156,9,
+167,A* + replanning,True,171,167,1.023952,2,2657,0,
+167,A* (no replanning),False,,167,,0,1245,0,"route blocked at (13, 14)"
+167,Greedy + replanning,True,230,167,1.377246,0,85,1,
+168,A* + replanning,True,158,139,1.136691,2,1980,5,
+168,A* (no replanning),False,,139,,0,1087,0,"route blocked at (9, 20)"
+168,Greedy + replanning,True,522,139,3.755396,0,346,17,
+169,A* + replanning,True,157,153,1.026144,2,2131,2,
+169,A* (no replanning),False,,153,,0,1146,0,"route blocked at (13, 15)"
+169,Greedy + replanning,True,377,153,2.464052,1,184,10,
+170,A* + replanning,True,177,154,1.149351,2,2603,4,
+170,A* (no replanning),False,,154,,0,1144,0,"route blocked at (7, 20)"
+170,Greedy + replanning,True,193,154,1.253247,0,106,0,
+171,A* + replanning,True,187,152,1.230263,2,2805,0,
+171,A* (no replanning),False,,152,,0,1276,0,"route blocked at (6, 22)"
+171,Greedy + replanning,True,241,152,1.585526,0,124,0,
+172,A* + replanning,True,200,192,1.041667,2,3099,1,
+172,A* (no replanning),False,,192,,0,1305,0,"route blocked at (16, 13)"
+172,Greedy + replanning,True,282,192,1.46875,0,99,7,
+173,A* + replanning,True,175,171,1.023392,2,3002,1,
+173,A* (no replanning),False,,171,,0,1336,0,"route blocked at (19, 9)"
+173,Greedy + replanning,True,358,171,2.093567,0,99,9,
+174,A* + replanning,True,178,148,1.202703,2,2582,5,
+174,A* (no replanning),False,,148,,0,1198,0,"route blocked at (9, 17)"
+174,Greedy + replanning,True,344,148,2.324324,0,81,9,
+175,A* + replanning,True,184,174,1.057471,2,2436,5,
+175,A* (no replanning),False,,174,,0,1305,0,"route blocked at (23, 7)"
+175,Greedy + replanning,True,356,174,2.045977,0,85,10,
+176,A* + replanning,True,154,150,1.026667,2,2159,0,
+176,A* (no replanning),False,,150,,0,1189,0,"route blocked at (13, 17)"
+176,Greedy + replanning,True,334,150,2.226667,0,270,8,
+177,A* + replanning,True,178,169,1.053254,2,2327,0,
+177,A* (no replanning),False,,169,,0,1151,0,"route blocked at (13, 16)"
+177,Greedy + replanning,True,234,169,1.384615,0,110,0,
+178,A* + replanning,True,183,161,1.136646,2,2566,0,
+178,A* (no replanning),False,,161,,0,1294,0,"route blocked at (25, 3)"
+178,Greedy + replanning,True,474,161,2.944099,2,394,17,
+179,A* + replanning,True,164,159,1.031447,2,2619,1,
+179,A* (no replanning),False,,159,,0,1283,1,"route blocked at (18, 10)"
+179,Greedy + replanning,True,200,159,1.257862,0,85,1,
+180,A* + replanning,True,161,157,1.025478,2,2074,0,
+180,A* (no replanning),False,,157,,0,1155,0,"route blocked at (21, 7)"
+180,Greedy + replanning,True,295,157,1.878981,1,171,6,
+181,A* + replanning,True,194,180,1.077778,2,2003,2,
+181,A* (no replanning),False,,180,,0,946,0,"route blocked at (19, 9)"
+181,Greedy + replanning,True,315,180,1.75,0,123,6,
+182,A* + replanning,True,245,209,1.172249,2,3247,2,
+182,A* (no replanning),False,,209,,0,1296,2,"route blocked at (21, 7)"
+182,Greedy + replanning,True,348,209,1.665072,1,187,9,
+183,A* + replanning,True,170,171,0.994152,2,2127,5,
+183,A* (no replanning),False,,171,,0,1308,0,"route blocked at (23, 5)"
+183,Greedy + replanning,True,332,171,1.94152,1,176,9,
+184,A* + replanning,True,183,173,1.057803,2,2405,2,
+184,A* (no replanning),False,,173,,0,1011,0,"route blocked at (9, 17)"
+184,Greedy + replanning,True,355,173,2.052023,1,157,11,
+185,A* + replanning,True,174,166,1.048193,2,2538,0,
+185,A* (no replanning),False,,166,,0,1148,0,"route blocked at (25, 2)"
+185,Greedy + replanning,True,320,166,1.927711,0,88,7,
+186,A* + replanning,True,158,154,1.025974,2,2211,0,
+186,A* (no replanning),False,,154,,0,1272,0,"route blocked at (25, 3)"
+186,Greedy + replanning,True,307,154,1.993506,1,208,7,
+187,A* + replanning,True,180,153,1.176471,2,3287,0,
+187,A* (no replanning),False,,153,,0,1335,0,"route blocked at (5, 20)"
+187,Greedy + replanning,True,261,153,1.705882,0,89,6,
+188,A* + replanning,True,241,241,1.0,2,3793,7,
+188,A* (no replanning),False,,241,,0,1353,0,"route blocked at (7, 20)"
+188,Greedy + replanning,True,379,241,1.572614,1,337,12,
+189,A* + replanning,True,150,148,1.013514,1,2034,0,
+189,A* (no replanning),False,,148,,0,1029,0,"route blocked at (5, 20)"
+189,Greedy + replanning,True,316,148,2.135135,0,81,9,
+190,A* + replanning,True,258,243,1.061728,1,2715,6,
+190,A* (no replanning),False,,243,,0,1360,0,"route blocked at (8, 20)"
+190,Greedy + replanning,True,376,243,1.547325,0,107,11,
+191,A* + replanning,True,206,163,1.263804,2,3121,4,
+191,A* (no replanning),False,,163,,0,1317,0,"route blocked at (17, 10)"
+191,Greedy + replanning,True,354,163,2.171779,0,155,4,
+192,A* + replanning,True,200,190,1.052632,2,3079,0,
+192,A* (no replanning),False,,190,,0,1317,0,"route blocked at (19, 8)"
+192,Greedy + replanning,True,372,190,1.957895,0,146,10,
+193,A* + replanning,True,193,186,1.037634,1,2325,1,
+193,A* (no replanning),False,,186,,0,1348,1,"route blocked at (16, 12)"
+193,Greedy + replanning,True,409,186,2.198925,2,195,13,
+194,A* + replanning,True,169,158,1.06962,2,2423,1,
+194,A* (no replanning),False,,158,,0,1244,0,"route blocked at (21, 8)"
+194,Greedy + replanning,True,420,158,2.658228,0,157,11,
+195,A* + replanning,True,172,153,1.124183,2,2912,0,
+195,A* (no replanning),False,,153,,0,1293,0,"route blocked at (8, 19)"
+195,Greedy + replanning,True,513,153,3.352941,0,109,22,
+196,A* + replanning,True,208,201,1.034826,2,3284,2,
+196,A* (no replanning),False,,201,,0,1336,0,"route blocked at (10, 18)"
+196,Greedy + replanning,True,347,201,1.726368,0,147,12,
+197,A* + replanning,True,213,188,1.132979,2,3500,3,
+197,A* (no replanning),False,,188,,0,1302,0,"route blocked at (19, 8)"
+197,Greedy + replanning,True,243,188,1.292553,0,90,4,
+198,A* + replanning,True,176,168,1.047619,2,2932,0,
+198,A* (no replanning),False,,168,,0,1268,0,"route blocked at (8, 17)"
+198,Greedy + replanning,True,316,168,1.880952,0,113,5,
+199,A* + replanning,True,162,142,1.140845,2,2887,0,
+199,A* (no replanning),False,,142,,0,1128,0,"route blocked at (9, 17)"
+199,Greedy + replanning,True,161,142,1.133803,0,75,0,
